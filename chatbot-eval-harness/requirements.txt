@@ -1,0 +1,9 @@
+# Базовые зависимости: этого достаточно, чтобы прогнать весь harness в mock-режиме.
+pytest>=8.0
+pydantic>=2.6
+PyYAML>=6.0
+requests>=2.31
+python-dotenv>=1.0
+
+# LLM-as-a-judge (DeepEval + Anthropic) намеренно вынесен в requirements-judge.txt:
+# он тяжёлый, требует ключа и не нужен для основного прогона.

@@ -1,0 +1,8 @@
+# Опциональный слой LLM-as-a-judge.
+# Ставится отдельно: make install-judge
+#
+# Внимание: публичный API DeepEval меняется между версиями. Вся интеграция
+# изолирована в src/chatbot_eval/metrics.py (блок в конце файла).
+-r requirements.txt
+deepeval>=2.0
+anthropic>=0.40
