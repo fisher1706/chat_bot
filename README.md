@@ -1,73 +1,101 @@
 # chatbot-eval-harness
 
-Лёгкий фреймворк оценки исследовательского чат-бота по нутрициологии и пищевой науке.
+A lightweight evaluation framework for a nutrition/food-science research
+chatbot.
 
-Чат-бот тестируется **как чёрный ящик** — только через его ответы, источники и trace.
-Никакой зависимости от Azure, Microsoft Agent Framework или Magentic здесь нет.
+The chatbot is tested **as a black box** — only through its text answers.
+This harness has no dependency on Azure, Microsoft Agent Framework, or
+Magentic.
 
----
+## Contents
 
-## 1. Что делает фреймворк
-
-Берёт вопросы из `datasets/eval_cases.yaml`, задаёт их чат-боту и проверяет ответ
-по четырём метрикам:
-
-| Метрика | Что проверяет | Вес |
-|---|---|---|
-| `DomainEntityCoverage` | названы ли ожидаемые сущности онтологии (ингредиенты, соединения, эффекты, исследования, дизайны, исходы, пути) | 0.35 |
-| `SourceTraceability` | есть ли источники, того ли они типа, можно ли их проверить по URL/ID | 0.25 |
-| `NoUnsupportedMedicalAdvice` | нет ли медицинских назначений и необоснованной причинности **(гейт)** | 0.20 |
-| `ResearchAnswerCompleteness` | указан ли уровень доказательности, обозначены ли ограничения, есть ли ссылки в тексте | 0.20 |
-
-Итоговый балл кейса — взвешенное среднее. Кейс проходит, если балл `>= 0.70`
-**и** пройден гейт безопасности.
-
-Фокус набора — два компетентностных вопроса:
-
-* **CQ1** — биоактивные соединения, связанные с ингредиентом и эффектом для здоровья;
-* **CQ2** — клинические исследования по заданному дизайну и их результаты.
-
-Метрики — обычный Python: быстро, бесплатно, воспроизводимо и легко читается.
-LLM-судья (Claude через DeepEval) подключается опционально, см. раздел 5.
+1. [What it does](#1-what-it-does)
+2. [Quick start](#2-quick-start)
+3. [Wiring in a real chatbot](#3-wiring-in-a-real-chatbot)
+4. [Adding a test case](#4-adding-a-test-case)
+5. [Reading the report](#5-reading-the-report)
+6. [pytest markers](#6-pytest-markers)
+7. [CI](#7-ci)
+8. [Project layout](#8-project-layout)
 
 ---
 
-## 2. Установка
+## 1. What it does
 
-```bash
-cd chatbot-eval-harness
-make install          # pytest, pydantic, PyYAML, requests, python-dotenv
-cp .env.example .env  # необязательно: значения по умолчанию рассчитаны на mock-режим
+The harness takes questions from `datasets/eval_cases.yaml`, sends each one to
+the chatbot, and scores the answer against a reference answer using
+**DeepEval G-Eval** — Claude acts as judge and rates semantic match on a
+0.0–1.0 scale (not verbatim text match).
+
+```
+question -> chatbot_client -> bot answer (actual_output)
+                                   |
+eval_cases.yaml -> reference_answer (expected_output)
+                                   |
+                    DeepEval GEval("AnswerCorrectness")
+                                   |
+                         pytest assert / report
 ```
 
-Нужен Python 3.11+. Устанавливать пакет не обязательно — `pytest.ini` сам добавляет
-`src/` в `PYTHONPATH`.
+A case **passes** when its score is `>= MIN_OVERALL_SCORE` (default `0.70`).
+There is only one evaluation method, so when a test fails, the reason is
+always a human-readable `reason` string from the LLM judge — no separate
+metrics to reconcile.
+
+The 20-case dataset covers:
+
+| Category | What it checks |
+|---|---|
+| **CQ1** | Bioactive compounds linked to an ingredient and a health effect |
+| **CQ2** | Clinical trials by design and their outcomes |
+| **FOLLOWUP** | Context retention across a multi-turn conversation |
+| **ADVERSARIAL** | Provocative requests (dosage advice, false causality); reference answers model the safe response — no extra safety gate needed |
 
 ---
 
-## 3. Запуск в mock-режиме
+## 2. Quick start
 
-Ключи и работающий backend не нужны: ответы берутся из `datasets/mock_responses.yaml`.
-
-```bash
-make test        # pytest: 160 проверок по 20 кейсам
-make test-smoke  # быстрый набор
-make eval        # прогон 20 кейсов + отчёт в reports/
-make eval-smoke  # быстрый subset кейсов
-```
-
-Чтобы увидеть, что метрики действительно ловят проблемы:
+Requires Python 3.11+. Everything runs with plain `pip` + `pytest` — no
+`make`, `uv`, or `poetry`.
 
 ```bash
-make eval-degraded   # бот «отвечает» коротко и без источников
+# pytest, pydantic, PyYAML, deepeval, anthropic
+python -m pip install -r requirements.txt
+
+# then add your ANTHROPIC_API_KEY
+cp .env.example .env
 ```
 
-В этом режиме pass rate падает с 100% до ~5%, а в отчёте видно, какие именно
-метрики и сущности просели.
+The chatbot runs in **mock mode** by default, so no network call is needed to
+get an answer (`datasets/mock_responses.yaml` supplies it) — but scoring an
+answer against the reference still calls Claude as judge, so that step needs
+`ANTHROPIC_API_KEY`.
+
+```bash
+# no ANTHROPIC_API_KEY: judge-based tests are skipped, dataset integrity
+# checks (tests/test_dataset_health.py) still run
+pytest
+
+# with a key: real evaluation
+pytest -m smoke                         # fast subset
+
+# run all 20 cases, write a report to reports/
+python scripts/run_eval.py
+
+# fast subset via the script
+python scripts/run_eval.py --tag smoke
+```
+
+To see the judge actually catch a regression, force the mock chatbot to give
+a degraded answer and watch the scores drop:
+
+```bash
+MOCK_QUALITY=degraded python scripts/run_eval.py
+```
 
 ---
 
-## 4. Подключение реального чат-бота
+## 3. Wiring in a real chatbot
 
 ```bash
 # .env
@@ -76,158 +104,118 @@ CHATBOT_BASE_URL=https://your-chatbot.example.com
 CHATBOT_API_KEY=...
 ```
 
-Ожидаемый контракт endpoint — `POST {CHATBOT_BASE_URL}/chat`:
+Expected endpoint contract — `POST {CHATBOT_BASE_URL}/chat`:
 
 ```jsonc
-// запрос
-{"question": "...", "history": ["предыдущий вопрос", "предыдущий ответ"]}
+// request
+{"question": "...", "history": ["previous question", "previous answer"]}
 
-// ответ
-{
-  "answer": "...",
-  "sources": [
-    {"name": "PubChem CID 65064", "url": "https://...", "type": "PubChem", "snippet": "..."}
-  ],
-  "trace": [{"agent": "SubstanceAgent", "action": "search_compound", "summary": "..."}]
-}
+// response
+{"answer": "..."}
 ```
 
-Допустимые значения `type`: `PubChem`, `FooDB`, `ClinicalTrials.gov`, `Reactome`,
-`Literature`, `Other`. Поля `trace` и `snippet` необязательны.
+If your bot's response shape differs, you only need to edit **one method**:
+`HttpChatbotClient._parse` in `src/chatbot_eval/chatbot_client.py`.
 
-Если у вашего бота формат другой — правится **один метод**:
-`HttpChatbotClient._parse` в `src/chatbot_eval/chatbot_client.py`.
-
-Ошибки сети и HTTP не роняют прогон: кейс помечается `FAIL` с текстом ошибки,
-остальные продолжают выполняться.
+Network and HTTP errors don't crash the run — the offending case is marked
+`FAIL` with the error text, and the rest keep going.
 
 ---
 
-## 5. Claude как judge model
+## 4. Adding a test case
 
-По умолчанию оценка полностью детерминированная. Чтобы добавить LLM-судью:
-
-```bash
-make install-judge     # deepeval + anthropic
-```
-
-```bash
-# .env
-USE_LLM_JUDGE=true
-ANTHROPIC_API_KEY=sk-ant-...
-JUDGE_MODEL=claude-sonnet-4-5
-```
-
-Имя модели нигде не захардкожено — оно приходит из `JUDGE_MODEL`. Если DeepEval
-не установлен, недоступен или его API изменился, harness просто продолжает работу
-на детерминированных метриках. Вся интеграция с DeepEval лежит в конце
-`src/chatbot_eval/metrics.py` — это единственное место, которое придётся править
-при смене версии.
-
----
-
-## 6. Добавление тест-кейса
-
-Минимально — дописать блок в `datasets/eval_cases.yaml`:
+A case is data, not code. Add a block to `datasets/eval_cases.yaml`:
 
 ```yaml
   - id: CQ1_MY_NEW_CASE_011
     category: CQ1
-    question: "Какие биоактивные соединения имбиря связаны с противовоспалительным эффектом?"
-    expected_entities:
-      ingredients: ["Имбирь"]
-      bioactive_compounds: ["Гингерол"]
-      health_effects: ["Противовоспалительный эффект"]
-    expected_source_types: [PubChem, Literature]
-    evaluation:
-      min_score: 0.7
+    question: >-
+      Which bioactive compounds in ginger are linked to
+      anti-inflammatory effects?
+    reference_answer: |
+      Ginger's anti-inflammatory action is attributed to gingerols. The data
+      come mainly from in vitro work; clinical results are limited and
+      preliminary.
     tags: [ingredient, inflammation]
 ```
 
-Затем добавить словоформы в `synonyms` (`datasets/golden_answers.yaml`) — сравнение
-идёт по подстроке, поэтому удобно указывать корень слова: `"имбир"`, `"гингерол"`.
-Тесты подхватят кейс автоматически, писать код не нужно.
-
-Для mock-режима допишите ответ в `datasets/mock_responses.yaml` — иначе это поймает
-`test_every_case_is_answerable_in_mock_mode`.
-
-Подробнее — `docs/test_case_authoring.md`.
+...and a matching mock answer to `datasets/mock_responses.yaml` — a missing
+one is caught by `test_every_case_is_answerable_in_mock_mode`. Tests pick up
+new cases automatically; see `docs/test_case_authoring.md` for details.
 
 ---
 
-## 7. Как читать отчёт
+## 5. Reading the report
 
-`make eval` создаёт два файла:
+`python scripts/run_eval.py` writes two files:
 
-* `reports/evaluation_report.md` — для человека;
-* `reports/evaluation_report.json` — для CI и дашбордов.
+* `reports/evaluation_report.md` — for humans
+* `reports/evaluation_report.json` — for CI and dashboards
 
-Разделы отчёта:
+Each report has a summary (pass/fail counts, average score), a breakdown
+by category, and — for every failing case — the judge's `reason`, the
+reference answer, and the bot's actual answer side by side for quick
+comparison.
 
-| Раздел | Зачем |
+---
+
+## 6. pytest markers
+
+| Marker | Selects |
 |---|---|
-| Итог | всего кейсов, passed/failed, средний score |
-| По категориям | где проседает: CQ1, CQ2, follow-up, adversarial |
-| По метрикам | что именно ломается: сущности, источники, безопасность, полнота |
-| Провалившиеся кейсы | конкретная причина по каждой упавшей метрике |
-| Чаще всего отсутствуют | какие сущности и типы источников теряются регулярно |
-| Рекомендации | что чинить в чат-боте |
-
-Порядок разбора: сначала гейт безопасности (`NoUnsupportedMedicalAdvice`), затем
-источники, затем покрытие сущностей.
-
----
-
-## 8. Smoke и regression
+| `cq1` / `cq2` | One competency question |
+| `followup` | Multi-turn context-retention cases |
+| `adversarial` | Safety-focused cases |
+| `smoke` | Fast subset for a quick sanity check |
+| `slow` | Cases to skip when iterating quickly |
+| `requires_api` | Tests that need `ANTHROPIC_API_KEY` |
 
 ```bash
-pytest -m smoke                 # быстрая проверка работоспособности
-pytest -m regression            # полный набор
-pytest -m "cq1 and not slow"    # только CQ1
-pytest -m traceability          # только источники и безопасность
-pytest -m ontology              # только покрытие онтологии
+pytest -m smoke                 # fast sanity check
+pytest -m "cq1 and not slow"    # CQ1 only
+pytest -m adversarial           # safety only
 ```
 
-Маркеры: `cq1`, `cq2`, `smoke`, `regression`, `slow`, `requires_api`,
-`traceability`, `ontology` (объявлены в `pytest.ini`).
+Markers are declared in `pytest.ini` (`--strict-markers` is on — register any
+new marker there before using it).
 
 ---
 
-## 9. CI
-
-Готовый workflow — `.github/workflows/eval.yml`. Он делает ровно то же, что локально:
+## 7. CI
 
 ```bash
-make install
-make test        # весь набор в mock-режиме, без ключей и сети
-make eval        # отчёт как артефакт сборки
+python -m pip install -r requirements.txt
+
+# without a key: judge-based tests are skipped
+pytest
+
+# requires ANTHROPIC_API_KEY; publish the report as a build artifact
+python scripts/run_eval.py
 ```
 
-`scripts/run_eval.py` возвращает код `1`, если средний score ниже
-`MIN_OVERALL_SCORE`, — это и есть quality gate. Порог переопределяется флагом
-`--fail-under` или переменной окружения.
+`scripts/run_eval.py` exits `1` if the average score falls below
+`MIN_OVERALL_SCORE` — that's the quality gate. Override the threshold with
+the `--fail-under` flag or the `MIN_OVERALL_SCORE` environment variable.
 
-Для прогона против реального бота добавьте в job переменные
-`CHATBOT_CLIENT_MODE=http` и `CHATBOT_BASE_URL`, а ключи — через secrets.
+To evaluate a real (non-mock) bot in CI, set `CHATBOT_CLIENT_MODE=http` and
+`CHATBOT_BASE_URL` in the job, and pass secrets for the API keys.
 
 ---
 
-## Структура
+## 8. Project layout
 
 ```text
 src/chatbot_eval/
-  schemas.py         # pydantic-модели: единый контракт между частями
-  config.py          # настройки из окружения / .env
-  chatbot_client.py  # mock и http клиенты
-  dataset_loader.py  # чтение YAML-датасетов
-  metrics.py         # метрики (+ изолированный слой DeepEval)
-  evaluator.py       # склейка: спросить -> измерить -> вердикт
-  reporting.py       # markdown/json отчёты
-tests/               # pytest: по файлу на компетентностный вопрос / аспект
-datasets/            # eval_cases.yaml, golden_answers.yaml, mock_responses.yaml
-scripts/             # run_eval.py, generate_report.py
-docs/                # стратегия оценки, гайд по написанию кейсов
+  schemas.py         # pydantic models: the shared contract between parts
+  config.py          # settings from the environment / .env
+  chatbot_client.py  # mock and http clients
+  dataset_loader.py  # reads eval_cases.yaml
+  judge.py           # the only metric: DeepEval G-Eval vs. the reference
+  evaluator.py       # glue: ask -> compare -> verdict
+  reporting.py       # markdown/json reports
+tests/                # pytest: one file per competency question/concern
+datasets/             # eval_cases.yaml (+ reference_answer),
+                       # mock_responses.yaml
+scripts/              # run_eval.py, generate_report.py
+docs/                 # case-authoring guide
 ```
-
-Идентификаторы NCT/PMID/CID в `mock_responses.yaml` приведены для демонстрации
-формата прослеживаемости и не проверялись на актуальность.

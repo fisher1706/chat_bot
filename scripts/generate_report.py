@@ -1,8 +1,8 @@
 #!/usr/bin/env python
-"""Пересобирает Markdown-отчёт из уже посчитанного `reports/evaluation_report.json`.
+"""Rebuilds the Markdown report from an already-computed `reports/evaluation_report.json`.
 
-Нужен, когда прогон уже сделан (например, в CI на другой машине), а отчёт
-хочется отрисовать заново — без повторных вызовов чат-бота.
+Useful when a run has already happened (e.g. in CI on another machine) and you
+want to re-render the report without calling the chatbot again.
 """
 
 from __future__ import annotations
@@ -23,13 +23,13 @@ from chatbot_eval.reporting import (  # noqa: E402
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Рендер Markdown-отчёта из JSON")
-    parser.add_argument("--json", type=Path, default=JSON_REPORT, help="Путь к JSON-отчёту")
-    parser.add_argument("--out", type=Path, default=MD_REPORT, help="Куда писать Markdown")
+    parser = argparse.ArgumentParser(description="Render a Markdown report from JSON")
+    parser.add_argument("--json", type=Path, default=JSON_REPORT, help="Path to the JSON report")
+    parser.add_argument("--out", type=Path, default=MD_REPORT, help="Where to write the Markdown")
     args = parser.parse_args()
 
     if not args.json.exists():
-        print(f"Не найден {args.json}. Сначала выполните: make eval")
+        print(f"{args.json} not found. Run first: python scripts/run_eval.py")
         return 1
 
     report = json.loads(args.json.read_text(encoding="utf-8"))
@@ -37,7 +37,7 @@ def main() -> int:
     args.out.write_text(render_markdown(report), encoding="utf-8")
 
     print_summary(report)
-    print(f"\nОтчёт обновлён: {args.out}")
+    print(f"\nReport updated: {args.out}")
     return 0
 
 

@@ -1,9 +1,9 @@
-# Базовые зависимости: этого достаточно, чтобы прогнать весь harness в mock-режиме.
+# The only evaluation method is DeepEval G-Eval with Claude as judge,
+# so deepeval/anthropic are required dependencies, not an option.
 pytest>=8.0
 pydantic>=2.6
 PyYAML>=6.0
 requests>=2.31
 python-dotenv>=1.0
-
-# LLM-as-a-judge (DeepEval + Anthropic) намеренно вынесен в requirements-judge.txt:
-# он тяжёлый, требует ключа и не нужен для основного прогона.
+deepeval>=2.0
+anthropic>=0.40

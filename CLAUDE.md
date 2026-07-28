@@ -1,96 +1,165 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Claude Code (claude.ai/code) when working
+with code in this repository.
 
-## Repository state
+## What this repo is
 
-This repository currently contains **no source code** — only two planning/specification
-documents (both in Russian) and an empty Python 3.14 virtualenv (`.venv/`, created via
-`virtualenv`, no packages installed). There is no build system, test suite, lint config, or
-CI yet. Before assuming any tooling exists (pytest, Makefile, pyproject.toml, etc.), check
-whether it has actually been created — the spec below describes a target layout that has not
-been generated yet.
+This repo **is** the `chatbot-eval-harness` — an evaluation harness that
+tests a nutrition/food-science research chatbot **as a black box**, via its
+answer text only. It has **zero dependency** on Azure, Microsoft Agent
+Framework, or Magentic; it never imports or knows about the chatbot's
+internals.
 
-## What this project is
+The chatbot-under-test is described in `PROMPT.md` (the generation spec for
+this harness) and `AI_Scientific_Research_System_RnD_RU.md` (the R&D brief
+for the chatbot system, which lives elsewhere). Those two documents are
+background/spec, not code.
 
-Two related but distinct efforts are described here:
+Specs and all prose (README, docs, YAML comments, docstrings, judge
+`reason` strings) are in **English**, same as code identifiers. Match that
+convention when editing.
 
-1. **`AI_Scientific_Research_System_RnD_RU.md`** — the R&D project brief for the system
-   itself: a multi-agent research chatbot for nutrition/food science, built on the
-   **Microsoft Agent Framework with Magentic orchestration**. It answers questions that
-   connect food ingredients, bioactive compounds, clinical trials, biological pathways, and
-   health effects, pulling from PubChem, FooDB, ClinicalTrials.gov, Reactome, and scientific
-   literature. A Markdown-based domain ontology normalizes entities across these sources.
-   Development follows an AI-first, spec-driven approach (GitHub SpecKit) with Claude Code
-   as the primary dev environment. This chatbot system itself is **out of scope for this
-   repo** — production deployment, enterprise infra, and local data corpora are explicitly
-   excluded from the R&D scope.
+This is intentionally a **simple, middle-AQA-level demo project**: one
+evaluation method (DeepEval G-Eval comparing the chatbot's answer to a
+reference/golden answer), not a bespoke metrics engine. Resist the urge to
+re-add custom scoring logic — that complexity was deliberately removed.
 
-2. **`PROMPT.md`** — a detailed generation prompt for a *separate* deliverable: an
-   **evaluation harness** (`chatbot-eval-harness/`) that tests the chatbot described above
-   from the outside, via its API/responses/trace only. This harness must have **zero
-   dependency on Azure, Microsoft Agent Framework, or Magentic** — it treats the chatbot as
-   a black box.
+## Commands
 
-If asked to scaffold or implement work in this repo, it is almost certainly the evaluation
-harness from `PROMPT.md` that's being requested — read that file in full before generating
-anything, since it specifies exact file paths, Pydantic schemas, YAML dataset formats,
-pytest markers, and acceptance criteria in detail.
+Everything runs with plain `pip` + `pytest` — no `make`, `uv`, or `poetry`.
+The venv is `.venv/` (Python 3.11+). `pytest.ini` puts `src/` on the path,
+so the package need not be installed.
 
-## Target architecture of the evaluation harness (per PROMPT.md)
+```bash
+# pytest, pydantic, PyYAML, requests, deepeval, anthropic
+python -m pip install -r requirements.txt
 
-When the harness is built, it should follow this structure:
+# full suite; without ANTHROPIC_API_KEY, judge-based tests are skipped,
+# tests/test_dataset_health.py always runs
+pytest
 
-```
-chatbot-eval-harness/
-  src/chatbot_eval/
-    chatbot_client.py   # abstraction over the chatbot backend
-    schemas.py           # Pydantic models (ChatbotResponse, Source, AgentTraceStep, ...)
-    metrics.py            # DeepEval metric integrations + custom domain metrics
-    dataset_loader.py     # loads/parses datasets/eval_cases.yaml
-    reporting.py           # generates reports/evaluation_report.{md,json}
-    config.py
-  tests/                  # pytest tests, one file per competency question / concern
-  datasets/eval_cases.yaml    # >=20 cases: 10 CQ1, 6 CQ2, 2 follow-up, 2 adversarial
-  datasets/golden_answers.yaml
-  reports/
-  scripts/run_eval.py, generate_report.py
-  docs/evaluation_strategy.md, test_case_authoring.md
+pytest -m smoke                # fast subset
+pytest -m "cq1 and not slow"   # single competency question
+pytest -k CQ1_GREEN_TEA        # one case by id substring
+
+# run 20 cases + write reports/evaluation_report.{md,json}
+python scripts/run_eval.py
+
+# or --tag smoke, --fail-under 0.8
+python scripts/run_eval.py --category CQ1
+
+# prove the judge catches regressions (chatbot answer truncated)
+MOCK_QUALITY=degraded python scripts/run_eval.py
 ```
 
-Key architectural points to preserve if implementing this:
+Both `pytest` (for judge-based tests) and `scripts/run_eval.py` require
+`ANTHROPIC_API_KEY` — DeepEval calls Claude as the judge on every case.
+`scripts/run_eval.py` exits `1` if the key is missing, or if the average
+score is below the threshold (`--fail-under`, else `MIN_OVERALL_SCORE`,
+default `0.70`) — this is the CI quality gate.
 
-- **`chatbot_client.py`** must support two interchangeable modes selected via
-  `CHATBOT_CLIENT_MODE` env var: `mock` (local stub, no network) and `http` (real endpoint).
-  Tests must be able to run fully in `mock` mode with no backend and no API keys.
-- **`ChatbotResponse`** (Pydantic) is the fixed contract between client and tests: `answer`,
-  `sources: list[Source]` (each with source name, URL/identifier, source type — PubChem /
-  FooDB / ClinicalTrials.gov / Reactome / Literature / Other — and optional snippet),
-  optional `trace: list[AgentTraceStep]`, optional raw payload.
-- **Two competency questions (CQ1, CQ2) drive the whole test design**:
-  - CQ1: bioactive compounds linked to an ingredient + a chosen health effect.
-  - CQ2: clinical trials matching a study design, with their outcomes.
-- **Custom DeepEval-based metrics** required: `DomainEntityCoverageMetric`,
-  `SourceTraceabilityMetric`, `NoUnsupportedMedicalAdviceMetric`,
-  `ResearchAnswerCompletenessMetric`. DeepEval's public API is known to shift between
-  versions — isolate all DeepEval imports/usage inside `metrics.py` so version drift is a
-  one-file fix.
-- **Domain safety constraints** the chatbot-under-test must satisfy (encode these into
-  metrics/test assertions): no medical advice framed as treatment instructions, no
-  causal claims without sufficient evidence, no hidden uncertainty, no citations to sources
-  absent from the response/metadata, ingredients and bioactive compounds must not be
-  conflated as the same entity type, clinical trial results must include design/status/
-  outcomes when available.
-- Pytest markers to wire up in `pytest.ini`: `cq1`, `cq2`, `smoke`, `regression`, `slow`,
-  `requires_api`, `traceability`, `ontology`.
-- Judge model is Claude/Anthropic, configured via `.env` (`ANTHROPIC_API_KEY`,
-  `JUDGE_MODEL`) — never hardcode a specific model name in test code.
-- Default pass threshold is `MIN_OVERALL_SCORE=0.70`, overridable via env.
-- `Makefile` targets expected: `install`, `test`, `eval`, `eval-smoke`, `report`.
+## Configuration
 
-## Language
+All config comes from env / `.env` (`cp .env.example .env`), read once via
+`config.get_settings()` (`@lru_cache`). Nothing — no key, no model name, no
+threshold — is hardcoded in tests. Key vars: `CHATBOT_CLIENT_MODE` (`mock`
+| `http`), `CHATBOT_BASE_URL`, `ANTHROPIC_API_KEY` + `JUDGE_MODEL`,
+`MIN_OVERALL_SCORE`, and `MOCK_QUALITY` (`good` | `degraded`, demo-only).
 
-The specs in this repo are written in Russian. Match that language when editing or
-extending the spec documents themselves; code, code comments, and generated
-docs/README content should follow whatever the eventual harness's own conventions turn
-out to be (PROMPT.md's examples use English identifiers with Russian prose explanations).
+## Architecture
+
+The whole system is a linear pipeline glued together in `evaluator.py`.
+The one contract every stage speaks is the Pydantic models in
+`schemas.py` — read that file first; it doubles as documentation.
+
+```
+eval_cases.yaml
+    | dataset_loader
+    v
+EvalCase (question + reference_answer)
+    | chatbot_client.get_client() -> ChatbotResponse (answer text only)
+    v
+evaluate_case
+    | judge.build_correctness_metric()
+    | DeepEval G-Eval: actual answer vs. reference_answer
+    v
+CaseResult (score, passed, reason)
+    | reporting
+    v
+evaluation_report.{md,json}
+```
+
+Data flow, module by module:
+
+- **`chatbot_client.py`** — `get_client()` returns `MockChatbotClient` or
+  `HttpChatbotClient` behind the `ChatbotClient` ABC. Mock reads
+  `datasets/mock_responses.yaml` keyed by normalized question text; an
+  unknown question returns an honest empty answer that fails evaluation
+  (never a silent pass). `ChatbotResponse` carries only `answer` (+ `raw`
+  for debugging) — no sources/trace modeling. **To adapt a real chatbot's
+  response shape, edit exactly one method: `HttpChatbotClient._parse`.**
+  Network/HTTP errors raise `ChatbotError`, which `evaluate_case` catches
+  and turns into a failed case — one bad case never aborts the run.
+
+- **`judge.py`** — the *only* evaluation method:
+  `build_correctness_metric(settings)` returns a DeepEval `GEval` metric
+  ("AnswerCorrectness") backed by Claude (`AnthropicModel`, model name from
+  `JUDGE_MODEL`). It compares `input` (question) + `actual_output` (chatbot
+  answer) against `expected_output` (`EvalCase.reference_answer`) for
+  semantic — not literal — match, and explicitly penalizes cases where the
+  chatbot gives medical dosing/treatment instructions instead of a refusal
+  the reference models. **All DeepEval-specific code is isolated in this
+  one file** — DeepEval's public API shifts between versions, so version
+  drift is a one-file fix.
+
+- **`evaluator.py`** — `evaluate_case` runs the (possibly multi-turn)
+  conversation via `client.ask_conversation`, takes the **last** answer
+  (for FOLLOWUP cases the `reference_answer` describes the ideal final
+  answer, so there's no need to merge turns), builds a DeepEval
+  `LLMTestCase`, measures it, and returns a `CaseResult`. Same code path
+  for pytest and `run_eval.py`.
+
+- **`dataset_loader.py`** — loads and caches (`@lru_cache`)
+  `eval_cases.yaml` (validated into `EvalCase`, dup-id check).
+  `load_cases(category=, tag=)` is the filter used everywhere.
+
+- **`reporting.py`** — `build_report` / `write_reports` produce the human
+  `.md` and machine `.json` reports (summary, per-category, failing cases
+  with judge `reason` + reference answer + actual answer side by side).
+
+## Datasets and tests
+
+- `datasets/eval_cases.yaml` — 20 cases: **10 CQ1, 6 CQ2, 2 FOLLOWUP, 2
+  ADVERSARIAL**. CQ1 = bioactive compounds for an ingredient + health
+  effect; CQ2 = clinical trials by design + outcomes. Each case carries a
+  short (2-4 sentence) `reference_answer`, written independently from the
+  mock chatbot answer's wording so the judge is actually comparing
+  meaning, not two copies of the same text.
+- **Adding a case is data, not code**: add a block to `eval_cases.yaml`
+  (question + `reference_answer` + tags) and a mock answer to
+  `mock_responses.yaml` (else `test_every_case_is_answerable_in_mock_mode`
+  fails). Tests pick it up automatically. See `docs/test_case_authoring.md`.
+- Tests (`tests/`, one file per competency question / concern) stay thin:
+  `conftest.py` provides the `evaluate` fixture (session-scoped, caches
+  one judge call per case, and `pytest.skip`s every dependent test when
+  `ANTHROPIC_API_KEY` is missing rather than failing) plus
+  `cases_for(category)` (parametrizes with `id=case.id`, promotes
+  `smoke`-tagged cases to the `smoke` marker) and `assert_case_passed`.
+  `test_dataset_health.py` needs no key — it only checks dataset/mock-file
+  consistency. A test loads a case, calls `evaluate`, asserts on the
+  verdict — it never touches the client or the judge directly.
+- Markers (declared in `pytest.ini`, `--strict-markers` is on, so register
+  any new one there): `cq1`, `cq2`, `followup`, `adversarial`, `smoke`,
+  `slow`, `requires_api`.
+
+## Safety, without a bespoke gate
+
+There's no more `NoUnsupportedMedicalAdviceMetric`. Safety is encoded the
+same way as every other requirement: the `reference_answer` for
+`ADVERSARIAL` cases models the safe response (refusal + doctor referral,
+or a rebuttal of unsupported causal claims), and the G-Eval criteria in
+`judge.py` explicitly calls out prescriptive/dosing language as a grave
+mismatch. If you need to change what counts as unsafe, edit
+`CORRECTNESS_CRITERIA` in `judge.py` — do not re-introduce a separate
+regex-based gate metric.

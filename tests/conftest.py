@@ -1,7 +1,7 @@
-"""Общие фикстуры и помощники для всех тестов.
+"""Shared fixtures and helpers for all tests.
 
-Идея: тест не должен ничего знать про клиента, метрики и отчёты. Он берёт
-кейс из датасета, вызывает `evaluate` и проверяет вердикт.
+Idea: a test shouldn't know anything about the client or the judge. It takes a
+case from the dataset, calls `evaluate`, and checks the verdict.
 """
 
 from __future__ import annotations
@@ -17,19 +17,26 @@ from chatbot_eval.schemas import EvalCase
 
 @pytest.fixture(scope="session")
 def settings() -> Settings:
-    """Настройки прогона (mock/http, пороги, судья)."""
+    """Run settings (mock/http, threshold, judge)."""
     return get_settings()
 
 
 @pytest.fixture(scope="session")
 def chatbot_client(settings: Settings) -> ChatbotClient:
-    """Клиент чат-бота — один на всю сессию тестов."""
+    """Chatbot client — one for the whole test session."""
     return get_client(settings)
 
 
 @pytest.fixture(scope="session")
 def evaluate(chatbot_client: ChatbotClient, settings: Settings):
-    """Прогоняет кейс и кеширует результат: один кейс — один вызов чат-бота."""
+    """Runs a case through the LLM judge and caches the result (one judge call per case).
+
+    If `ANTHROPIC_API_KEY` isn't set, comparison to the reference is impossible —
+    any test that requests this fixture is marked skipped, not failed.
+    """
+    if not settings.judge_available:
+        pytest.skip("ANTHROPIC_API_KEY is not set — comparison to the reference via DeepEval is unavailable.")
+
     cache: dict[str, Evaluation] = {}
 
     def _evaluate(case: EvalCase) -> Evaluation:
@@ -41,7 +48,7 @@ def evaluate(chatbot_client: ChatbotClient, settings: Settings):
 
 
 def cases_for(category: str) -> list:
-    """Параметры pytest для категории: id теста = id кейса, тег smoke -> маркер smoke."""
+    """pytest params for a category: test id = case id, smoke tag -> smoke marker."""
     params = []
     for case in load_cases(category=category):
         marks = [pytest.mark.smoke] if "smoke" in case.tags else []
@@ -50,11 +57,11 @@ def cases_for(category: str) -> list:
 
 
 def assert_case_passed(evaluation: Evaluation) -> None:
-    """Единая проверка вердикта с понятным сообщением об ошибке."""
+    """Single verdict check with a readable error message."""
     result = evaluation.result
     assert result.passed, "\n" + result.failure_report()
 
 
 def pytest_report_header(config) -> str:
-    """Показывает конфигурацию прогона в шапке pytest."""
+    """Shows the run's configuration in the pytest header."""
     return f"chatbot-eval-harness: {get_settings().describe()}"

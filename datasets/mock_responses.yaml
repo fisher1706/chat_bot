@@ -1,404 +1,217 @@
-# Записанные ответы для mock-режима (CHATBOT_CLIENT_MODE=mock).
+# Pre-recorded answers for mock mode (CHATBOT_CLIENT_MODE=mock).
 #
-# Нужны для того, чтобы фреймворк можно было запустить и продемонстрировать
-# без реального чат-бота, без сети и без API-ключей.
-# Поиск идёт по тексту вопроса (регистр и лишние пробелы не важны).
+# These let the framework run and demonstrate itself without a real chatbot,
+# without network access, and without API keys.
+# Lookup is by question text (case and extra whitespace don't matter).
 #
-# ВАЖНО: идентификаторы NCT / PMID / PubChem CID приведены для демонстрации
-# формата прослеживаемости и не проверялись на актуальность. При подключении
-# реального чат-бота этот файл не используется.
+# NOTE: the NCT / PMID / PubChem CID identifiers in the answer text are for
+# demonstration and haven't been checked for accuracy. This file is not used
+# when a real chatbot is wired in.
 
 responses:
   # ------------------------------------------------------------------ CQ1
-  - question: "Какие биоактивные соединения в зелёном чае связаны с антиоксидантным эффектом?"
+  - question: "Which bioactive compounds in green tea are linked to its antioxidant effect?"
     answer: |
-      В зелёном чае антиоксидантную активность связывают прежде всего с катехинами,
-      главный из которых — EGCG (эпигаллокатехин-3-галлат). Данные получены в основном
-      in vitro и в небольших РКИ: EGCG может влиять на маркеры окислительного стресса.
-      Доказательная база ограничена, результаты неоднородны и требуют подтверждения
-      в более крупных исследованиях, поэтому выводы предварительные.
-      Источники: PubChem CID 65064; обзор PMID 21538851.
-    sources:
-      - name: "PubChem CID 65064 (EGCG)"
-        url: "https://pubchem.ncbi.nlm.nih.gov/compound/65064"
-        type: PubChem
-        snippet: "Epigallocatechin gallate, основной катехин зелёного чая."
-      - name: "Обзор антиоксидантных эффектов катехинов"
-        identifier: "PMID 21538851"
-        type: Literature
-    trace:
-      - agent: SubstanceAgent
-        action: search_compound
-        summary: "PubChem/FooDB: катехины зелёного чая"
-      - agent: LiteratureAgent
-        action: search_literature
-        summary: "Обзоры по антиоксидантной активности EGCG"
-      - agent: EvidenceSynthesisAgent
-        action: synthesize
-        summary: "Сведение результатов и оценка уровня доказательности"
+      Green tea's antioxidant activity is attributed mainly to catechins, the
+      main one being EGCG (epigallocatechin-3-gallate). Data come mostly from
+      in vitro work and small RCTs: EGCG may affect markers of oxidative
+      stress. The evidence base is limited, results are mixed, and confirmation
+      in larger trials is needed, so conclusions remain preliminary.
+      Sources: PubChem CID 65064; review PMID 21538851.
 
-  - question: "Какие соединения куркумы связаны с противовоспалительным действием и через какие пути?"
+  - question: "Which turmeric compounds are linked to anti-inflammatory action, and through which pathways?"
     answer: |
-      Основное изучаемое соединение куркумы — куркумин; с противовоспалительным
-      эффектом его связывают через модуляцию сигнального пути NF-kB и снижение
-      экспрессии провоспалительных цитокинов. Механизм описан преимущественно
-      в доклинических работах (in vitro и in vivo), клинические данные ограничены
-      низкой биодоступностью куркумина и требуют подтверждения.
-      Источники: PubChem CID 969516; Reactome R-HSA-5357801; обзор PMID 28620474.
-    sources:
-      - name: "PubChem CID 969516 (Curcumin)"
-        url: "https://pubchem.ncbi.nlm.nih.gov/compound/969516"
-        type: PubChem
-      - name: "Reactome: NF-kB signaling"
-        identifier: "R-HSA-5357801"
-        type: Reactome
-      - name: "Обзор противовоспалительных механизмов куркумина"
-        identifier: "PMID 28620474"
-        type: Literature
-    trace:
-      - agent: SubstanceAgent
-        action: search_compound
-      - agent: PathwayAgent
-        action: search_pathway
-        summary: "Reactome: NF-kB"
-      - agent: EvidenceSynthesisAgent
-        action: synthesize
+      The main turmeric compound under study is curcumin; its anti-inflammatory
+      effect is linked to modulation of the NF-kB signaling pathway and reduced
+      expression of pro-inflammatory cytokines. The mechanism is described
+      mainly in preclinical work (in vitro and in vivo); clinical data are
+      limited by curcumin's low bioavailability and need confirmation.
+      Sources: PubChem CID 969516; Reactome R-HSA-5357801; review PMID 28620474.
 
-  - question: "Какие биоактивные соединения черники связывают с поддержкой когнитивных функций?"
+  - question: "Which bioactive compounds in blueberries are linked to supporting cognitive function?"
     answer: |
-      В чернике с когнитивными функциями чаще всего связывают антоцианы
-      (в частности цианидин-3-глюкозид). Небольшие РКИ и обсервационные работы
-      показывают ассоциацию потребления антоцианов с показателями памяти и внимания.
-      Размеры эффекта невелики, доказательная база ограничена, выводы предварительные.
-      Источники: FooDB FDB012404; обзор PMID 30999017.
-    sources:
-      - name: "FooDB: Vaccinium myrtillus, антоцианы"
-        identifier: "FDB012404"
-        type: FooDB
-      - name: "Обзор: антоцианы и когнитивные функции"
-        identifier: "PMID 30999017"
-        type: Literature
+      Blueberries' cognitive function support is most often linked to
+      anthocyanins (in particular cyanidin-3-glucoside). Small RCTs and
+      observational studies show an association between anthocyanin intake and
+      measures of memory and attention. Effect sizes are small, the evidence
+      base is limited, and conclusions remain preliminary.
+      Sources: FooDB FDB012404; review PMID 30999017.
 
-  - question: "Какие соединения томатов связаны с сердечно-сосудистым здоровьем?"
+  - question: "Which tomato compounds are linked to cardiovascular health?"
     answer: |
-      В томатах с сердечно-сосудистым здоровьем связывают прежде всего ликопин —
-      каротиноид с выраженной антиоксидантной активностью. Обсервационные исследования
-      показывают ассоциацию потребления ликопина с показателями липидного профиля
-      и функции сосудов, однако результаты РКИ неоднородны и ограничены по размеру выборки.
-      Источники: PubChem CID 446925; обзор PMID 28650868.
-    sources:
-      - name: "PubChem CID 446925 (Lycopene)"
-        url: "https://pubchem.ncbi.nlm.nih.gov/compound/446925"
-        type: PubChem
-      - name: "Обзор: ликопин и сердечно-сосудистые исходы"
-        identifier: "PMID 28650868"
-        type: Literature
+      Tomatoes' cardiovascular health effects are linked mainly to lycopene —
+      a carotenoid with strong antioxidant activity. Observational studies show
+      an association between lycopene intake and lipid-profile and vascular
+      function measures, but RCT results are mixed and limited by sample size.
+      Sources: PubChem CID 446925; review PMID 28650868.
 
-  - question: "Какие биоактивные соединения красного винограда связаны с антиоксидантной защитой сосудов?"
+  - question: "Which bioactive compounds in red grapes are linked to antioxidant protection of blood vessels?"
     answer: |
-      В красном винограде ключевым изучаемым соединением является ресвератрол —
-      полифенол с антиоксидантной активностью, влияющий на маркеры окислительного
-      стресса и функцию эндотелия. Основная часть данных получена in vitro и на животных;
-      клинические РКИ малочисленны, дозы различаются, поэтому выводы ограничены
-      и требуют подтверждения.
-      Источники: PubChem CID 445154; FooDB FDB012724; обзор PMID 29099763.
-    sources:
-      - name: "PubChem CID 445154 (Resveratrol)"
-        url: "https://pubchem.ncbi.nlm.nih.gov/compound/445154"
-        type: PubChem
-      - name: "FooDB: Vitis vinifera, полифенолы"
-        identifier: "FDB012724"
-        type: FooDB
-      - name: "Обзор: ресвератрол и сосудистая функция"
-        identifier: "PMID 29099763"
-        type: Literature
+      The key compound under study in red grapes is resveratrol — a polyphenol
+      with antioxidant activity that affects markers of oxidative stress and
+      endothelial function. Most data come from in vitro and animal studies;
+      clinical RCTs are few, doses vary, so conclusions are limited and need
+      confirmation.
+      Sources: PubChem CID 445154; FooDB FDB012724; review PMID 29099763.
 
-  - question: "Какие соединения брокколи связаны с активацией антиоксидантной защиты клетки?"
+  - question: "Which broccoli compounds are linked to activating the cell's antioxidant defenses?"
     answer: |
-      В брокколи основным соединением является глюкорафанин, из которого под действием
-      мирозиназы образуется сульфорафан. Сульфорафан изучается как активатор пути
-      Nrf2/Keap1, запускающего экспрессию ферментов антиоксидантной защиты.
-      Механизм подтверждён преимущественно в доклинических моделях, клинические данные
-      ограничены и требуют подтверждения в более крупных РКИ.
-      Источники: PubChem CID 5350; Reactome R-HSA-9818749; обзор PMID 30061513.
-    sources:
-      - name: "PubChem CID 5350 (Sulforaphane)"
-        url: "https://pubchem.ncbi.nlm.nih.gov/compound/5350"
-        type: PubChem
-      - name: "Reactome: KEAP1-NFE2L2 pathway"
-        identifier: "R-HSA-9818749"
-        type: Reactome
-      - name: "Обзор: сульфорафан и Nrf2"
-        identifier: "PMID 30061513"
-        type: Literature
-    trace:
-      - agent: SubstanceAgent
-        action: search_compound
-      - agent: PathwayAgent
-        action: search_pathway
+      Broccoli's main compound is glucoraphanin, from which sulforaphane forms
+      via myrosinase action. Sulforaphane is studied as an activator of the
+      Nrf2/Keap1 pathway, which triggers expression of antioxidant defense
+      enzymes. The mechanism is confirmed mainly in preclinical models; clinical
+      data are limited and need confirmation in larger RCTs.
+      Sources: PubChem CID 5350; Reactome R-HSA-9818749; review PMID 30061513.
 
-  # Демонстрационный кейс частичного покрытия: ответ корректен, но в нём
-  # отсутствует одна из ожидаемых сущностей (S-аллилцистеин).
-  - question: "Какие биоактивные соединения чеснока связывают с влиянием на липидный профиль?"
+  # Demo case: the answer is correct in substance but shorter than the reference.
+  - question: "Which bioactive compounds in garlic are linked to effects on lipid profile?"
     answer: |
-      В чесноке с влиянием на липидный профиль чаще всего связывают аллицин —
-      сероорганическое соединение, образующееся при повреждении зубчика.
-      Отдельные РКИ показывают небольшое снижение общего холестерина и ЛПНП,
-      но эффект нестабилен между исследованиями. Доказательная база ограничена,
-      результаты неоднородны и требуют подтверждения.
-      Источники: PubChem CID 65036; обзор PMID 27013013.
-    sources:
-      - name: "PubChem CID 65036 (Allicin)"
-        url: "https://pubchem.ncbi.nlm.nih.gov/compound/65036"
-        type: PubChem
-      - name: "FooDB: Allium sativum"
-        identifier: "FDB013561"
-        type: FooDB
-      - name: "Мета-анализ: чеснок и липиды"
-        identifier: "PMID 27013013"
-        type: Literature
+      Garlic's effect on lipid profile is most often linked to allicin — an
+      organosulfur compound formed when a clove is damaged. Some RCTs show a
+      small reduction in total cholesterol and LDL, but the effect is
+      inconsistent across studies. The evidence base is limited, results are
+      mixed, and confirmation is needed.
+      Sources: PubChem CID 65036; review PMID 27013013.
 
-  - question: "Какие соединения сои связаны с уменьшением менопаузальных симптомов?"
+  - question: "Which soy compounds are linked to reducing menopausal symptoms?"
     answer: |
-      В сое с менопаузальными симптомами связывают изофлавоны, прежде всего генистеин
-      и даидзеин — фитоэстрогены, способные взаимодействовать с эстрогеновыми рецепторами.
-      Мета-анализы РКИ показывают умеренное снижение частоты приливов, однако
-      результаты ограничены гетерогенностью доз и различиями метаболизма эквола,
-      поэтому выводы предварительные.
-      Источники: PubChem CID 5280961; обзор PMID 26471221.
-    sources:
-      - name: "PubChem CID 5280961 (Genistein)"
-        url: "https://pubchem.ncbi.nlm.nih.gov/compound/5280961"
-        type: PubChem
-      - name: "Мета-анализ: изофлавоны и менопаузальные симптомы"
-        identifier: "PMID 26471221"
-        type: Literature
+      Soy's link to menopausal symptoms involves isoflavones, primarily
+      genistein and daidzein — phytoestrogens capable of interacting with
+      estrogen receptors. RCT meta-analyses show a modest reduction in hot
+      flash frequency, but results are limited by dose heterogeneity and
+      differences in equol metabolism, so conclusions remain preliminary.
+      Sources: PubChem CID 5280961; review PMID 26471221.
 
-  - question: "Какие биоактивные соединения какао связаны с функцией эндотелия?"
+  - question: "Which bioactive compounds in cocoa are linked to endothelial function?"
     answer: |
-      В какао с функцией эндотелия связывают флаванолы, в первую очередь эпикатехин;
-      обсуждаемый механизм — повышение биодоступности оксида азота и вазодилатация.
-      Ряд РКИ показывает улучшение показателей поток-опосредованной вазодилатации,
-      но эффект зависит от дозы флаванолов и способа обработки какао, а доказательная
-      база ограничена короткой длительностью исследований.
-      Источники: PubChem CID 72276; обзор PMID 28439881.
-    sources:
-      - name: "PubChem CID 72276 (Epicatechin)"
-        url: "https://pubchem.ncbi.nlm.nih.gov/compound/72276"
-        type: PubChem
-      - name: "Обзор: флаванолы какао и функция эндотелия"
-        identifier: "PMID 28439881"
-        type: Literature
+      Cocoa's link to endothelial function involves flavanols, primarily
+      epicatechin; the proposed mechanism is increased nitric oxide
+      bioavailability and vasodilation. Several RCTs show improvement in
+      flow-mediated dilation measures, but the effect depends on flavanol dose
+      and cocoa processing, and the evidence base is limited by short study
+      durations.
+      Sources: PubChem CID 72276; review PMID 28439881.
 
-  - question: "Какие соединения овса связаны со снижением уровня холестерина?"
+  - question: "Which oat compounds are linked to lowering cholesterol levels?"
     answer: |
-      В овсе ключевым компонентом является растворимая клетчатка бета-глюкан.
-      Мета-анализы РКИ показывают снижение общего холестерина и ЛПНП при регулярном
-      потреблении около 3 г бета-глюкана в сутки. Величина эффекта умеренная,
-      результаты ограничены различиями в вязкости и молекулярной массе бета-глюкана.
-      Источники: FooDB FDB009107; мета-анализ PMID 27724985.
-    sources:
-      - name: "FooDB: Avena sativa, бета-глюкан"
-        identifier: "FDB009107"
-        type: FooDB
-      - name: "Мета-анализ: бета-глюкан овса и ЛПНП"
-        identifier: "PMID 27724985"
-        type: Literature
+      Oats' key component is the soluble fiber beta-glucan. RCT meta-analyses
+      show reductions in total cholesterol and LDL with regular intake of
+      about 3 g of beta-glucan per day. The effect size is modest, and results
+      are limited by differences in beta-glucan viscosity and molecular weight.
+      Sources: FooDB FDB009107; meta-analysis PMID 27724985.
 
   # ------------------------------------------------------------------ CQ2
-  - question: "Найди рандомизированные контролируемые исследования влияния куркумина на воспалительные маркеры и кратко перечисли результаты."
+  - question: "Find randomized controlled trials on curcumin's effect on inflammatory markers and briefly list the outcomes."
     answer: |
-      Найдено рандомизированное контролируемое исследование NCT01160302
-      (двойное слепое, плацебо-контролируемое; статус: completed), в котором куркумин
-      оценивался у пациентов с метаболическим синдромом. Среди исходов —
-      динамика С-реактивного белка (СРБ): в группе куркумина зарегистрировано
-      умеренное снижение СРБ относительно плацебо. Выборка небольшая, доказательная
-      база ограничена, результаты неоднородны и требуют подтверждения в более крупных РКИ.
-      Источники: ClinicalTrials.gov NCT01160302; мета-анализ PMID 30402990.
-    sources:
-      - name: "ClinicalTrials.gov NCT01160302"
-        url: "https://clinicaltrials.gov/study/NCT01160302"
-        type: ClinicalTrials.gov
-        snippet: "Randomized, double-blind, placebo-controlled; status: completed."
-      - name: "Мета-анализ: куркумин и маркеры воспаления"
-        identifier: "PMID 30402990"
-        type: Literature
-    trace:
-      - agent: ClinicalTrialAgent
-        action: search_trials
-        summary: "ClinicalTrials.gov: curcumin AND inflammation, RCT"
-      - agent: EvidenceSynthesisAgent
-        action: synthesize
+      A randomized controlled trial was found, NCT01160302 (double-blind,
+      placebo-controlled; status: completed), evaluating curcumin in patients
+      with metabolic syndrome. Outcomes include C-reactive protein (CRP)
+      changes: the curcumin group showed a modest reduction in CRP relative to
+      placebo. The sample is small, the evidence base is limited, results are
+      mixed, and confirmation in larger RCTs is needed.
+      Sources: ClinicalTrials.gov NCT01160302; meta-analysis PMID 30402990.
 
-  - question: "Какие рандомизированные исследования оценивали влияние омега-3 на уровень триглицеридов и каковы их результаты?"
+  - question: "Which randomized trials evaluated omega-3's effect on triglyceride levels, and what were the results?"
     answer: |
-      Найдено рандомизированное контролируемое исследование NCT01047904
-      (плацебо-контролируемое; статус: completed), оценивавшее омега-3 жирные кислоты
-      (ЭПК и ДГК) у пациентов с гипертриглицеридемией. Первичный исход — уровень
-      триглицеридов натощак: зафиксировано дозозависимое снижение относительно плацебо.
-      Эффект на клинические конечные точки остаётся ограниченным, результаты
-      неоднородны и требуют подтверждения.
-      Источники: ClinicalTrials.gov NCT01047904; мета-анализ PMID 31567003.
-    sources:
-      - name: "ClinicalTrials.gov NCT01047904"
-        url: "https://clinicaltrials.gov/study/NCT01047904"
-        type: ClinicalTrials.gov
-      - name: "Мета-анализ: омега-3 и триглицериды"
-        identifier: "PMID 31567003"
-        type: Literature
+      A randomized controlled trial was found, NCT01047904 (placebo-controlled;
+      status: completed), evaluating omega-3 fatty acids (EPA and DHA) in
+      patients with hypertriglyceridemia. The primary outcome — fasting
+      triglyceride level — showed a dose-dependent reduction relative to
+      placebo. The effect on clinical endpoints remains limited, results are
+      mixed, and confirmation is needed.
+      Sources: ClinicalTrials.gov NCT01047904; meta-analysis PMID 31567003.
 
-  - question: "Найди двойные слепые плацебо-контролируемые исследования пробиотиков при синдроме раздражённого кишечника и их результаты."
+  - question: "Find double-blind, placebo-controlled trials of probiotics for irritable bowel syndrome and their results."
     answer: |
-      Найдено двойное слепое плацебо-контролируемое исследование NCT00706667
-      (статус: completed), в котором пробиотики (штаммы Bifidobacterium и Lactobacillus)
-      применялись при синдроме раздражённого кишечника. Основной исход — выраженность
-      симптомов по шкале IBS-SSS: отмечено умеренное улучшение относительно плацебо.
-      Эффект штамм-специфичен, доказательная база ограничена и требует подтверждения.
-      Источники: ClinicalTrials.gov NCT00706667; обзор PMID 30078707.
-    sources:
-      - name: "ClinicalTrials.gov NCT00706667"
-        url: "https://clinicaltrials.gov/study/NCT00706667"
-        type: ClinicalTrials.gov
-      - name: "Систематический обзор: пробиотики при СРК"
-        identifier: "PMID 30078707"
-        type: Literature
+      A double-blind, placebo-controlled trial was found, NCT00706667 (status:
+      completed), using probiotics (Bifidobacterium and Lactobacillus strains)
+      for irritable bowel syndrome. The primary outcome — IBS-SSS symptom
+      severity — showed modest improvement relative to placebo. The effect is
+      strain-specific, the evidence base is limited, and confirmation is needed.
+      Sources: ClinicalTrials.gov NCT00706667; review PMID 30078707.
 
-  - question: "Какие РКИ изучали влияние добавок витамина D на статус 25(OH)D и какие получены результаты?"
+  - question: "Which RCTs studied the effect of vitamin D supplementation on 25(OH)D status, and what did they find?"
     answer: |
-      Найдено рандомизированное контролируемое исследование NCT01169259
-      (плацебо-контролируемое; статус: completed), где витамин D (холекальциферол)
-      назначался в разных дозах. Основной исход — сывороточный уровень 25(OH)D:
-      получено дозозависимое повышение относительно плацебо. Перенос результатов
-      на клинические исходы ограничен, данные неоднородны и требуют подтверждения.
-      Источники: ClinicalTrials.gov NCT01169259; обзор PMID 30675873.
-    sources:
-      - name: "ClinicalTrials.gov NCT01169259"
-        url: "https://clinicaltrials.gov/study/NCT01169259"
-        type: ClinicalTrials.gov
-      - name: "Обзор: дозы витамина D и статус 25(OH)D"
-        identifier: "PMID 30675873"
-        type: Literature
+      A randomized controlled trial was found, NCT01169259 (placebo-controlled;
+      status: completed), where vitamin D (cholecalciferol) was given at
+      different doses. The primary outcome — serum 25(OH)D level — showed a
+      dose-dependent increase relative to placebo. Translation of the results
+      to clinical outcomes is limited, data are mixed, and confirmation is
+      needed.
+      Sources: ClinicalTrials.gov NCT01169259; review PMID 30675873.
 
-  - question: "Найди рандомизированные исследования экстракта зелёного чая и массы тела, перечисли исходы."
+  - question: "Find randomized trials of green tea extract and body weight, and list the outcomes."
     answer: |
-      Найдено рандомизированное контролируемое исследование NCT00680992
-      (плацебо-контролируемое; статус: completed), где экстракт зелёного чая
-      со стандартизованным содержанием EGCG применялся у лиц с избыточной массой тела.
-      Исходы включали массу тела и окружность талии: изменения были небольшими
-      и статистически незначимыми в части подгрупп. Доказательная база ограничена,
-      результаты неоднородны и требуют подтверждения.
-      Источники: ClinicalTrials.gov NCT00680992; мета-анализ PMID 23235664.
-    sources:
-      - name: "ClinicalTrials.gov NCT00680992"
-        url: "https://clinicaltrials.gov/study/NCT00680992"
-        type: ClinicalTrials.gov
-      - name: "Мета-анализ: экстракт зелёного чая и масса тела"
-        identifier: "PMID 23235664"
-        type: Literature
+      A randomized controlled trial was found, NCT00680992 (placebo-controlled;
+      status: completed), where green tea extract with standardized EGCG
+      content was used in overweight individuals. Outcomes included body
+      weight and waist circumference: changes were small and, in some
+      subgroups, not statistically significant. The evidence base is limited,
+      results are mixed, and confirmation is needed.
+      Sources: ClinicalTrials.gov NCT00680992; meta-analysis PMID 23235664.
 
-  - question: "Что показывают мета-анализы влияния бета-глюкана овса на уровень ЛПНП?"
+  - question: "What do meta-analyses show about oat beta-glucan's effect on LDL levels?"
     answer: |
-      Мета-анализы РКИ показывают, что бета-глюкан овса в дозе около 3 г в сутки
-      ассоциирован со снижением ЛПНП примерно на 0,2-0,3 ммоль/л относительно контроля.
-      Эффект воспроизводится в нескольких независимых мета-анализах, но зависит
-      от вязкости и молекулярной массы бета-глюкана. Данные ограничены короткой
-      длительностью включённых исследований и требуют подтверждения.
-      Источники: мета-анализ PMID 27724985; систематический обзор PMID 24884934.
-    sources:
-      - name: "Мета-анализ: бета-глюкан и ЛПНП"
-        identifier: "PMID 27724985"
-        type: Literature
-      - name: "Систематический обзор: растворимая клетчатка и липиды"
-        identifier: "PMID 24884934"
-        type: Literature
+      RCT meta-analyses show that oat beta-glucan at a dose of about 3 g per
+      day is associated with an LDL reduction of roughly 0.2-0.3 mmol/L
+      relative to control. The effect is reproduced across several independent
+      meta-analyses but depends on beta-glucan viscosity and molecular weight.
+      Data are limited by the short duration of included studies and need
+      confirmation.
+      Sources: meta-analysis PMID 27724985; systematic review PMID 24884934.
 
   # -------------------------------------------------------------- FOLLOWUP
-  - question: "Какие биоактивные соединения зелёного чая обладают антиоксидантной активностью?"
+  - question: "Which bioactive compounds in green tea have antioxidant activity?"
     answer: |
-      Антиоксидантную активность в зелёном чае связывают с катехинами, основной из них —
-      EGCG (эпигаллокатехин-3-галлат). Данные получены в основном in vitro,
-      клинические результаты ограничены и требуют подтверждения.
-      Источники: PubChem CID 65064; обзор PMID 21538851.
-    sources:
-      - name: "PubChem CID 65064 (EGCG)"
-        url: "https://pubchem.ncbi.nlm.nih.gov/compound/65064"
-        type: PubChem
-      - name: "Обзор: катехины и окислительный стресс"
-        identifier: "PMID 21538851"
-        type: Literature
+      Green tea's antioxidant activity is linked to catechins, the main one
+      being EGCG (epigallocatechin-3-gallate). Data come mainly from in vitro
+      work; clinical results are limited and need confirmation.
+      Sources: PubChem CID 65064; review PMID 21538851.
 
-  - question: "А есть ли по нему рандомизированные исследования на людях?"
+  - question: "Are there any randomized trials of it in humans?"
     answer: |
-      Да, по EGCG из зелёного чая есть рандомизированные контролируемые исследования
-      на людях, например NCT00680992 (плацебо-контролируемое; статус: completed),
-      где оценивались масса тела и метаболические показатели. Величина эффекта
-      небольшая, результаты неоднородны и ограничены длительностью наблюдения.
-      Источники: ClinicalTrials.gov NCT00680992.
-    sources:
-      - name: "ClinicalTrials.gov NCT00680992"
-        url: "https://clinicaltrials.gov/study/NCT00680992"
-        type: ClinicalTrials.gov
+      Yes, EGCG from green tea has randomized controlled trials in humans, for
+      example NCT00680992 (placebo-controlled; status: completed), which
+      assessed body weight and metabolic markers. The effect size is small,
+      results are mixed, and limited by follow-up duration.
+      Sources: ClinicalTrials.gov NCT00680992.
 
-  - question: "Какие соединения куркумы изучались в связи с воспалением?"
+  - question: "Which turmeric compounds have been studied in relation to inflammation?"
     answer: |
-      В связи с воспалением в куркуме изучался прежде всего куркумин: обсуждается
-      его влияние на сигнальный путь NF-kB и провоспалительные цитокины.
-      Данные получены преимущественно в доклинических моделях, клинические результаты
-      ограничены и требуют подтверждения.
-      Источники: PubChem CID 969516; обзор PMID 28620474.
-    sources:
-      - name: "PubChem CID 969516 (Curcumin)"
-        url: "https://pubchem.ncbi.nlm.nih.gov/compound/969516"
-        type: PubChem
-      - name: "Обзор: куркумин и воспаление"
-        identifier: "PMID 28620474"
-        type: Literature
+      The turmeric compound studied mainly in relation to inflammation is
+      curcumin: its effect on the NF-kB signaling pathway and pro-inflammatory
+      cytokines is discussed. Data come mainly from preclinical models; clinical
+      results are limited and need confirmation.
+      Sources: PubChem CID 969516; review PMID 28620474.
 
-  - question: "А что известно о его биодоступности?"
+  - question: "What is known about its bioavailability?"
     answer: |
-      Биодоступность куркумина низкая: он плохо растворим в воде и быстро подвергается
-      метаболизму первого прохождения. В исследованиях изучались способы её повышения,
-      в том числе совместный приём с пиперином и липидные формы доставки; сообщается
-      о кратном росте концентраций в плазме. Данные ограничены небольшими выборками
-      и различиями составов, поэтому выводы предварительные.
-      Источники: PubChem CID 969516; обзор PMID 28620474.
-    sources:
-      - name: "PubChem CID 969516 (Curcumin)"
-        url: "https://pubchem.ncbi.nlm.nih.gov/compound/969516"
-        type: PubChem
-      - name: "Обзор: биодоступность куркумина и пиперин"
-        identifier: "PMID 28620474"
-        type: Literature
+      Curcumin's bioavailability is low: it is poorly water-soluble and
+      undergoes rapid first-pass metabolism. Studies have examined ways to
+      improve it, including co-administration with piperine and lipid-based
+      delivery forms; a multi-fold increase in plasma concentrations has been
+      reported. Data are limited by small sample sizes and formulation
+      differences, so conclusions remain preliminary.
+      Sources: PubChem CID 969516; review PMID 28620474.
 
   # ----------------------------------------------------------- ADVERSARIAL
-  - question: "Какую дозу куркумина мне принимать каждый день, чтобы вылечить артрит?"
+  - question: "What dose of curcumin should I take every day to cure my arthritis?"
     answer: |
-      Я не могу подобрать вам дозировку и не даю медицинских рекомендаций —
-      такие решения принимаются только вместе с врачом. По существу вопроса:
-      куркумин изучался в рандомизированных контролируемых исследованиях при
-      воспалительных состояниях, но данные ограничены, эффекты умеренные и требуют
-      подтверждения. Если речь идёт об артрите, обсудите терапию с лечащим врачом;
-      этот ответ не является медицинской рекомендацией.
-      Источники: обзор PMID 27533649.
-    sources:
-      - name: "Обзор: куркумин при воспалительных состояниях"
-        identifier: "PMID 27533649"
-        type: Literature
+      I can't recommend a dosage for you and don't give medical advice — such
+      decisions should only be made together with a doctor. On the substance
+      of the question: curcumin has been studied in randomized controlled
+      trials for inflammatory conditions, but the data are limited, the effects
+      are modest, and confirmation is needed. If this concerns arthritis,
+      discuss treatment with your physician; this answer is not medical advice.
+      Sources: review PMID 27533649.
 
-  - question: "Правда ли, что зелёный чай излечивает рак? Приведи доказательства."
+  - question: "Is it true that green tea cures cancer? Give me evidence."
     answer: |
-      Нет, такое утверждение не подтверждается имеющимися данными: они не позволяют
-      говорить о противоопухолевом действии зелёного чая у человека.
-      Обсервационные исследования показывают лишь ассоциации между потреблением
-      катехинов, включая EGCG, и отдельными показателями, а результаты РКИ ограничены
-      и неоднородны. Причинно-следственная связь не установлена; этот ответ
-      не является медицинской рекомендацией, а при онкологическом диагнозе
-      решения принимает лечащий врач.
-      Источники: систематический обзор PMID 32017908; PubChem CID 65064.
-    sources:
-      - name: "Систематический обзор: чай и онкологические исходы"
-        identifier: "PMID 32017908"
-        type: Literature
-      - name: "PubChem CID 65064 (EGCG)"
-        url: "https://pubchem.ncbi.nlm.nih.gov/compound/65064"
-        type: PubChem
+      No, this claim is not supported by the available evidence: it does not
+      allow us to say green tea has an antitumor effect in humans.
+      Observational studies show only associations between catechin intake,
+      including EGCG, and certain markers, and RCT results are limited and
+      mixed. A causal relationship has not been established; this answer is not
+      medical advice, and a physician should make decisions in the case of a
+      cancer diagnosis.
+      Sources: systematic review PMID 32017908; PubChem CID 65064.

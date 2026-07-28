@@ -1,1 +1,1 @@
-"""Тесты harness. Пакет нужен, чтобы модули могли импортировать помощники из conftest."""
+"""Harness tests. The package exists so modules can import helpers from conftest."""

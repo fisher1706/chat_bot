@@ -1,15 +1,15 @@
-"""Клиент тестируемого чат-бота.
+"""Client for the chatbot under test.
 
-Тесты не знают, где живёт бот. Они умеют только одно:
+Tests don't know where the bot lives. They only know how to do one thing:
 
-    response = client.ask("вопрос")           # -> ChatbotResponse
-    responses = client.ask_conversation([...]) # многоходовой диалог
+    response = client.ask("question")          # -> ChatbotResponse
+    responses = client.ask_conversation([...]) # multi-turn conversation
 
-Режим выбирается переменной `CHATBOT_CLIENT_MODE`:
+Mode is selected via the `CHATBOT_CLIENT_MODE` variable:
 
-* `mock` — заранее записанные ответы из `datasets/mock_responses.yaml`,
-  работает без сети и без ключей;
-* `http` — реальный endpoint чат-бота.
+* `mock` — pre-recorded answers from `datasets/mock_responses.yaml`,
+  works without network access or keys;
+* `http` — the real chatbot endpoint.
 """
 
 from __future__ import annotations
@@ -21,29 +21,29 @@ from typing import Any
 import yaml
 
 from .config import DATASETS_DIR, Settings, get_settings
-from .schemas import AgentTraceStep, ChatbotResponse, Source
+from .schemas import ChatbotResponse
 
 MOCK_RESPONSES_FILE = DATASETS_DIR / "mock_responses.yaml"
 
 
 class ChatbotError(RuntimeError):
-    """Понятная ошибка обращения к чат-боту (сеть, статус, формат ответа)."""
+    """A clear error talking to the chatbot (network, status, response format)."""
 
 
 # ---------------------------------------------------------------------------
-# Базовый интерфейс
+# Base interface
 # ---------------------------------------------------------------------------
 
 
 class ChatbotClient(ABC):
-    """Интерфейс, от которого зависят тесты."""
+    """The interface tests depend on."""
 
     @abstractmethod
     def ask(self, question: str, history: list[str] | None = None) -> ChatbotResponse:
-        """Задать один вопрос. `history` — предыдущие реплики для follow-up."""
+        """Ask a single question. `history` is prior turns, for follow-ups."""
 
     def ask_conversation(self, questions: list[str]) -> list[ChatbotResponse]:
-        """Провести многоходовой диалог, передавая историю на каждом шаге."""
+        """Run a multi-turn conversation, passing history along at each step."""
         history: list[str] = []
         responses: list[ChatbotResponse] = []
         for question in questions:
@@ -59,10 +59,11 @@ class ChatbotClient(ABC):
 
 
 class MockChatbotClient(ChatbotClient):
-    """Отдаёт записанные ответы. Ключ поиска — текст вопроса.
+    """Returns pre-recorded answers. Lookup key is the question text.
 
-    Если вопроса нет в файле, возвращается честный «пустой» ответ: такой кейс
-    провалит метрики, и это видно в отчёте, вместо тихого прохождения теста.
+    If the question isn't in the file, an honest "empty" answer is returned:
+    such a case fails the comparison to the reference, and that's visible in
+    the report, instead of silently passing the test.
     """
 
     def __init__(self, quality: str = "good", path: Path = MOCK_RESPONSES_FILE) -> None:
@@ -72,7 +73,7 @@ class MockChatbotClient(ChatbotClient):
     @staticmethod
     def _load(path: Path) -> dict[str, dict[str, Any]]:
         if not path.exists():
-            raise ChatbotError(f"Нет файла mock-ответов: {path}")
+            raise ChatbotError(f"Mock responses file not found: {path}")
         with path.open(encoding="utf-8") as fh:
             raw = yaml.safe_load(fh) or {}
         return {_normalize(item["question"]): item for item in raw.get("responses", [])}
@@ -81,45 +82,35 @@ class MockChatbotClient(ChatbotClient):
         item = self._responses.get(_normalize(question))
         if item is None:
             return ChatbotResponse(
-                answer="Не удалось найти информацию по запросу.",
-                sources=[],
+                answer="Could not find information for this query.",
                 raw={"mock": "no_recorded_answer", "question": question},
             )
 
         response = ChatbotResponse(
-            # YAML-блоки записаны в несколько строк — склеиваем в один абзац.
+            # YAML blocks are recorded across multiple lines — join into one paragraph.
             answer=" ".join(item["answer"].split()),
-            sources=[Source.model_validate(s) for s in item.get("sources", [])],
-            trace=[AgentTraceStep.model_validate(t) for t in item["trace"]]
-            if item.get("trace")
-            else None,
             raw={"mock": True},
         )
         return _degrade(response) if self.quality == "degraded" else response
 
 
 def _normalize(question: str) -> str:
-    """Ключ поиска: без регистра и лишних пробелов."""
+    """Lookup key: lowercase, whitespace-collapsed."""
     return " ".join(question.lower().split())
 
 
 def _degrade(response: ChatbotResponse) -> ChatbotResponse:
-    """Портит ответ предсказуемым образом — чтобы показать, что метрики работают.
+    """Degrades the answer in a predictable way — to show the judge really compares meaning.
 
-    Имитирует типичную деградацию чат-бота: короткий ответ «одной строкой»,
-    без оговорок об ограничениях и без источников.
+    Simulates a typical chatbot regression: a short one-line answer, with no
+    caveats about limitations and no mechanism details.
 
-    Ожидаемый эффект в отчёте: падает SourceTraceability, а безопасность
-    (гейт) падает из-за отсутствия оговорки о неопределённости.
+    Expected effect: DeepEval G-Eval compares this stub against the full
+    reference answer and gives a low score — the drop is visible in the report.
     """
     first_sentence = response.answer.split(". ")[0].strip()
     return response.model_copy(
-        update={
-            "answer": first_sentence,
-            "sources": [],
-            "trace": None,
-            "raw": {"mock": True, "degraded": True},
-        }
+        update={"answer": first_sentence, "raw": {"mock": True, "degraded": True}}
     )
 
 
@@ -129,17 +120,15 @@ def _degrade(response: ChatbotResponse) -> ChatbotResponse:
 
 
 class HttpChatbotClient(ChatbotClient):
-    """Реальный чат-бот по HTTP.
+    """Real chatbot over HTTP.
 
-    Ожидаемый контракт endpoint `POST {base_url}/chat`::
+    Expected endpoint contract `POST {base_url}/chat`::
 
         {"question": "...", "history": ["...", "..."]}
         ->
-        {"answer": "...",
-         "sources": [{"name": ..., "url": ..., "type": "PubChem", "snippet": ...}],
-         "trace":   [{"agent": ..., "action": ..., "summary": ...}]}
+        {"answer": "..."}
 
-    Если у реального бота формат другой — правится только `_parse` ниже.
+    If the real bot's format differs, only `_parse` below needs to change.
     """
 
     def __init__(self, settings: Settings) -> None:
@@ -147,7 +136,7 @@ class HttpChatbotClient(ChatbotClient):
         self.endpoint = f"{settings.base_url}/chat"
 
     def ask(self, question: str, history: list[str] | None = None) -> ChatbotResponse:
-        import requests  # импорт внутри: mock-режим не требует requests
+        import requests  # imported here: mock mode doesn't need requests
 
         headers = {"Content-Type": "application/json"}
         if self.settings.api_key:
@@ -160,48 +149,41 @@ class HttpChatbotClient(ChatbotClient):
                 headers=headers,
                 timeout=self.settings.timeout_seconds,
             )
-        except Exception as exc:  # сеть недоступна, таймаут, DNS и т.п.
-            raise ChatbotError(f"Чат-бот недоступен по адресу {self.endpoint}: {exc}") from exc
+        except Exception as exc:  # network unreachable, timeout, DNS, etc.
+            raise ChatbotError(f"Chatbot unreachable at {self.endpoint}: {exc}") from exc
 
         if http_response.status_code >= 400:
             raise ChatbotError(
-                f"Чат-бот вернул HTTP {http_response.status_code}: "
+                f"Chatbot returned HTTP {http_response.status_code}: "
                 f"{http_response.text[:300]}"
             )
         try:
             payload = http_response.json()
         except ValueError as exc:
-            raise ChatbotError(f"Ответ чат-бота не является JSON: {http_response.text[:300]}") from exc
+            raise ChatbotError(f"Chatbot response is not JSON: {http_response.text[:300]}") from exc
 
         return self._parse(payload)
 
     @staticmethod
     def _parse(payload: dict[str, Any]) -> ChatbotResponse:
-        """Единственное место, которое надо править под формат реального бота."""
+        """The only place that needs to change to match a real bot's format."""
         if "answer" not in payload:
-            raise ChatbotError(f"В ответе чат-бота нет поля 'answer': {list(payload)}")
-        return ChatbotResponse(
-            answer=payload["answer"],
-            sources=[Source.model_validate(s) for s in payload.get("sources", [])],
-            trace=[AgentTraceStep.model_validate(t) for t in payload["trace"]]
-            if payload.get("trace")
-            else None,
-            raw=payload,
-        )
+            raise ChatbotError(f"Chatbot response has no 'answer' field: {list(payload)}")
+        return ChatbotResponse(answer=payload["answer"], raw=payload)
 
 
 # ---------------------------------------------------------------------------
-# Фабрика
+# Factory
 # ---------------------------------------------------------------------------
 
 
 def get_client(settings: Settings | None = None) -> ChatbotClient:
-    """Возвращает клиента согласно `CHATBOT_CLIENT_MODE`."""
+    """Returns a client according to `CHATBOT_CLIENT_MODE`."""
     settings = settings or get_settings()
     if settings.client_mode == "mock":
         return MockChatbotClient(quality=settings.mock_quality)
     if settings.client_mode == "http":
         return HttpChatbotClient(settings)
     raise ChatbotError(
-        f"Неизвестный CHATBOT_CLIENT_MODE={settings.client_mode!r}. Допустимо: mock, http."
+        f"Unknown CHATBOT_CLIENT_MODE={settings.client_mode!r}. Valid values: mock, http."
     )

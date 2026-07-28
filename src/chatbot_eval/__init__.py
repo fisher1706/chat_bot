@@ -1,6 +1,9 @@
-"""Лёгкий evaluation harness для исследовательского чат-бота по нутрициологии.
+"""Lightweight evaluation harness for a nutrition-science research chatbot.
 
-Быстрый старт::
+The only evaluation method: compare the bot's answer to the dataset's reference
+answer via DeepEval G-Eval (Claude as judge).
+
+Quick start::
 
     from chatbot_eval import get_client, load_cases, evaluate_case
 
@@ -12,10 +15,10 @@
 
 from .chatbot_client import ChatbotClient, ChatbotError, get_client
 from .config import Settings, get_settings
-from .dataset_loader import get_case, load_cases, load_golden
+from .dataset_loader import get_case, load_cases
 from .evaluator import evaluate_case, evaluate_cases
 from .reporting import build_report, write_reports
-from .schemas import CaseResult, ChatbotResponse, EvalCase, MetricResult, Source, SourceType
+from .schemas import CaseResult, ChatbotResponse, EvalCase
 
 __all__ = [
     "CaseResult",
@@ -23,10 +26,7 @@ __all__ = [
     "ChatbotError",
     "ChatbotResponse",
     "EvalCase",
-    "MetricResult",
     "Settings",
-    "Source",
-    "SourceType",
     "build_report",
     "evaluate_case",
     "evaluate_cases",
@@ -34,8 +34,7 @@ __all__ = [
     "get_client",
     "get_settings",
     "load_cases",
-    "load_golden",
     "write_reports",
 ]
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

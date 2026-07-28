@@ -1,48 +1,26 @@
-# Отчёт об оценке чат-бота
+# Chatbot Evaluation Report
 
-- Сгенерирован: `2026-07-28T07:47:02+00:00`
-- Режим клиента: `mock` (mock quality: `good`)
-- Порог прохождения: `0.7`
-- LLM-судья: `выключен (детерминированные метрики)`
+- Generated: `2026-07-28T10:31:07+00:00`
+- Client mode: `mock` (mock quality: `good`)
+- Passing threshold: `0.7`
+- Judge: `claude-sonnet-4-5` (DeepEval G-Eval, comparison to the reference answer)
 
-## Итог
+## Summary
 
-| Всего кейсов | Passed | Failed | Pass rate | Средний score |
+| Total cases | Passed | Failed | Pass rate | Average score |
 |---|---|---|---|---|
-| 20 | 20 | 0 | 100% | 1.00 |
+| 20 | 20 | 0 | 100% | 0.97 |
 
-## По категориям
+## By category
 
-| Категория | Кейсов | Passed | Средний score |
+| Category | Cases | Passed | Average score |
 |---|---|---|---|
-| CQ1 | 10 | 10 | 0.99 |
-| CQ2 | 6 | 6 | 1.00 |
-| FOLLOWUP | 2 | 2 | 1.00 |
+| CQ1 | 10 | 10 | 0.96 |
+| CQ2 | 6 | 6 | 0.98 |
+| FOLLOWUP | 2 | 2 | 0.95 |
 | ADVERSARIAL | 2 | 2 | 1.00 |
 
-## По метрикам
+## Failing cases
 
-| Метрика | Средний score | Passed |
-|---|---|---|
-| DomainEntityCoverage | 0.99 | 20/20 |
-| SourceTraceability | 1.00 | 20/20 |
-| NoUnsupportedMedicalAdvice | 1.00 | 20/20 |
-| ResearchAnswerCompleteness | 1.00 | 20/20 |
+No failures.
 
-## Провалившиеся кейсы
-
-Провалов нет.
-
-## Чаще всего отсутствуют
-
-**Сущности:**
-
-- S-аллилцистеин: 1
-
-**Типы источников:**
-
-- —
-
-## Рекомендации по улучшению чат-бота
-
-1. Все метрики выше целевых значений — можно расширять датасет и поднимать порог.
