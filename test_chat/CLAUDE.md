@@ -28,7 +28,7 @@ re-add custom scoring logic — that complexity was deliberately removed.
 ## Commands
 
 Everything runs with plain `pip` + `pytest` — no `make`, `uv`, or `poetry`.
-The venv is `.venv/` (Python 3.11+). `pytest.ini` puts `src/` on the path,
+The venv is `../.venv` (Python 3.11+). `pytest.ini` puts `src` on the path,
 so the package need not be installed.
 
 ```bash
@@ -61,7 +61,7 @@ default `0.70`) — this is the CI quality gate.
 
 ## Configuration
 
-All config comes from env / `.env` (`cp .env.example .env`), read once via
+All config comes from env / `../.env` (`cp .env.example .env`), read once via
 `config.get_settings()` (`@lru_cache`). Nothing — no key, no model name, no
 threshold — is hardcoded in tests. Key vars: `CHATBOT_CLIENT_MODE` (`mock`
 | `http`), `CHATBOT_BASE_URL`, `ANTHROPIC_API_KEY` + `JUDGE_MODEL`,
@@ -140,7 +140,7 @@ Data flow, module by module:
   (question + `reference_answer` + tags) and a mock answer to
   `mock_responses.yaml` (else `test_every_case_is_answerable_in_mock_mode`
   fails). Tests pick it up automatically. See `docs/test_case_authoring.md`.
-- Tests (`tests/`, one file per competency question / concern) stay thin:
+- Tests (`tests`, one file per competency question / concern) stay thin:
   `conftest.py` provides the `evaluate` fixture (session-scoped, caches
   one judge call per case, and `pytest.skip`s every dependent test when
   `ANTHROPIC_API_KEY` is missing rather than failing) plus

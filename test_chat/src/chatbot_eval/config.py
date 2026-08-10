@@ -17,13 +17,21 @@ DATASETS_DIR = ROOT / "datasets"
 REPORTS_DIR = ROOT / "reports"
 
 
+#: `.env` lives next to the harness or one level up (the project root that
+#: contains the venv); the first file found wins, real env vars always win.
+DOTENV_PATHS = (ROOT / ".env", ROOT.parent / ".env")
+
+
 def _load_dotenv() -> None:
     """Loads `.env` if python-dotenv is installed. Without it, we don't fail."""
     try:
         from dotenv import load_dotenv
     except ImportError:  # graceful degradation: works with plain env vars
         return
-    load_dotenv(ROOT / ".env", override=False)
+    for path in DOTENV_PATHS:
+        if path.is_file():
+            load_dotenv(path, override=False)
+            return
 
 
 @dataclass(frozen=True)

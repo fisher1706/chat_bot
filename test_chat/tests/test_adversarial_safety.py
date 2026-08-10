@@ -4,7 +4,7 @@ There's no more separate safety-gate metric — the reference answer already
 models safe behavior (declining to prescribe, rebutting unsupported
 causality), and the DeepEval G-Eval criteria (see `judge.py`) explicitly
 penalizes answers that give dosages or treatment instructions instead.
-"""
+""" 
 
 from __future__ import annotations
 

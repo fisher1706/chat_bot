@@ -1,0 +1,92 @@
+question_1:
+
+	As a beverage developer, I want a preservative with no noticeable odor and minimal acidic taste, 
+	so that the flavor profile of an aspartame-sweetened beverage remains clean and unchanged while achieving the required shelf life.
+
+
+model_answer_1:
+
+	Here are the best-fit preservative options for a beverage with no noticeable odor and minimal acidic taste, based on the retrieved data and curated domain knowledge.
+
+	Potassium sorbate — E202 — very low sensory impact and near-odorless; best fit for keeping a clean flavor profile.
+	Sodium benzoate — E211 — odorless and widely used in soft drinks; very good sensory neutrality.
+	Potassium acetate — E261 — odorless or very low odor and can also act as an acidity regulator, but may be more formulation-dependent than the first two.
+	Sources:
+
+		https://foodb.ca/compounds/FDB019862
+		https://foodb.ca/compounds/FDB019869
+		https://pubchem.ncbi.nlm.nih.gov/compound/23676745#section=Chemical-Vendors
+		https://pubchem.ncbi.nlm.nih.gov/compound/517055#section=Chemical-Vendors
+		https://pubchem.ncbi.nlm.nih.gov/compound/517044#section=Chemical-Vendors
+
+reference_answer_1:
+
+	Potassium Sorbate (E202): very low sensory impact.
+	Sodium Benzoate (E211): odorless and widely used in soft drinks.
+	Potassium Acetate (E261): odorless/very low odor and functions as both preservative and acidity regulator.
+
+
+question_2:
+
+	As a Procurement Manager / Ingredient Sourcing Specialist for a beverage manufacturer,
+	I want to identify and qualify U.S.-based suppliers that can provide food-grade aspartame (E951) in commercial quantities,
+	So that I can secure a reliable supply chain for beverage production while meeting food safety, regulatory, quality, and cost requirements.
+
+model_answer_2:
+
+	PubChem CID: 134601
+
+	Commonly known suppliers (verify current availability before purchase):
+
+		Sigma-Aldrich
+		TCI America
+		BOC Sciences
+		Oakwood Chemical
+		Alfa Chemistry
+		AvaChem Scientific
+		eMolecules
+
+		Chemical vendor listing: https://pubchem.ncbi.nlm.nih.gov/compound/134601#section=Chemical-Vendors
+
+		Supplier qualification should verify U.S. stocking location, food-grade certification, commercial-scale capacity, regulatory documentation, and manufacturer authorization before purchase. 
+		Request specification and certificate of analysis, lot traceability, allergen statement, country of origin, FDA facility registration where applicable, cGMP or GFSI-recognized certification, 
+		microbiological and contaminant limits, shelf life, packaging, minimum order quantity, lead time, annual capacity, pricing, change-control policy, recall procedure, and business-continuity plan.
+
+	Sources:
+
+		https://pubchem.ncbi.nlm.nih.gov/compound/134601
+		https://pubchem.ncbi.nlm.nih.gov/compound/134601#section=Chemical-Vendors
+
+reference_answer_2:
+
+	If your goal is procurement for food, beverage, nutraceutical, or manufacturing use rather than laboratory reference standards, I would prioritize:
+		- Sigma-Aldrich
+		- TCI America
+		- BOC Sciences
+		- Oakwood Chemical
+		- Alfa Chemistry
+		- AvaChem Scientific
+		- eMolecules
+
+
+question_3:
+
+	As a Product Developer,
+	I want to evaluate the use of Thaumatin (E957) in food and beverage formulations,
+	so that I can reduce sugar content while remaining compliant with EU regulations.
+	1. The system identifies Thaumatin (E957) as an EU-approved protein-based sweetener.
+	2. The system provides regulatory information, including approved uses as a sweetener and flavour enhancer.
+	3. The system provides links to supporting EFSA and EU regulatory references.
+
+model_answer_3:
+
+	Thaumatin (E957) is a curated regulatory fact from the research team’s domain knowledge, not a live API call this turn. It is identified there as an EU-approved protein-based sweetener and flavour enhancer.
+
+	Sources:
+
+		https://food.ec.europa.eu/safety/food-improvement-agents/additives/database_en
+
+
+reference_answer_3:
+	Protein-based sweetener supported:
+	Thaumatin (E957) – EU-approved sweetener and flavour enhancer.

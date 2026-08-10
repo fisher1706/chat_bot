@@ -9,7 +9,7 @@ from __future__ import annotations
 import pytest
 
 from chatbot_eval.chatbot_client import MOCK_RESPONSES_FILE, MockChatbotClient
-from chatbot_eval.dataset_loader import load_cases
+from chatbot_eval import load_cases
 
 pytestmark = pytest.mark.smoke
 
