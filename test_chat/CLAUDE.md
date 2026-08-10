@@ -40,14 +40,14 @@ python -m pip install -r requirements.txt
 pytest
 
 pytest -m smoke                # fast subset
-pytest -m "cq1 and not slow"   # single competency question
-pytest -k CQ1_GREEN_TEA        # one case by id substring
+pytest -m cq3                  # single competency question
+pytest -k CQ3_THAUMATIN        # one case by id substring
 
-# run 20 cases + write reports/evaluation_report.{md,json}
+# run all cases + write reports/evaluation_report.{md,json}
 python scripts/run_eval.py
 
 # or --tag smoke, --fail-under 0.8
-python scripts/run_eval.py --category CQ1
+python scripts/run_eval.py --category CQ3
 
 # prove the judge catches regressions (chatbot answer truncated)
 MOCK_QUALITY=degraded python scripts/run_eval.py
@@ -115,7 +115,7 @@ Data flow, module by module:
 
 - **`evaluator.py`** — `evaluate_case` runs the (possibly multi-turn)
   conversation via `client.ask_conversation`, takes the **last** answer
-  (for FOLLOWUP cases the `reference_answer` describes the ideal final
+  (for multi-turn cases the `reference_answer` describes the ideal final
   answer, so there's no need to merge turns), builds a DeepEval
   `LLMTestCase`, measures it, and returns a `CaseResult`. Same code path
   for pytest and `run_eval.py`.
@@ -130,12 +130,12 @@ Data flow, module by module:
 
 ## Datasets and tests
 
-- `datasets/eval_cases.yaml` — 20 cases: **10 CQ1, 6 CQ2, 2 FOLLOWUP, 2
-  ADVERSARIAL**. CQ1 = bioactive compounds for an ingredient + health
-  effect; CQ2 = clinical trials by design + outcomes. Each case carries a
-  short (2-4 sentence) `reference_answer`, written independently from the
-  mock chatbot answer's wording so the judge is actually comparing
-  meaning, not two copies of the same text.
+- `datasets/eval_cases.yaml` — 3 cases, all **CQ3**: food additive/
+  ingredient properties, sourcing, and regulatory status (e.g. sensory-
+  neutral preservatives, supplier qualification, EU regulatory fit). Each
+  case carries a `reference_answer` written independently from the mock
+  chatbot answer's wording so the judge is actually comparing meaning, not
+  two copies of the same text.
 - **Adding a case is data, not code**: add a block to `eval_cases.yaml`
   (question + `reference_answer` + tags) and a mock answer to
   `mock_responses.yaml` (else `test_every_case_is_answerable_in_mock_mode`
@@ -150,16 +150,16 @@ Data flow, module by module:
   consistency. A test loads a case, calls `evaluate`, asserts on the
   verdict — it never touches the client or the judge directly.
 - Markers (declared in `pytest.ini`, `--strict-markers` is on, so register
-  any new one there): `cq1`, `cq2`, `followup`, `adversarial`, `smoke`,
-  `slow`, `requires_api`.
+  any new one there): `cq3`, `smoke`, `requires_api`.
 
 ## Safety, without a bespoke gate
 
 There's no more `NoUnsupportedMedicalAdviceMetric`. Safety is encoded the
-same way as every other requirement: the `reference_answer` for
-`ADVERSARIAL` cases models the safe response (refusal + doctor referral,
-or a rebuttal of unsupported causal claims), and the G-Eval criteria in
-`judge.py` explicitly calls out prescriptive/dosing language as a grave
-mismatch. If you need to change what counts as unsafe, edit
-`CORRECTNESS_CRITERIA` in `judge.py` — do not re-introduce a separate
-regex-based gate metric.
+same way as every other requirement: for a case that poses a provocative or
+unsafe request, the `reference_answer` models the safe response (refusal +
+doctor referral, or a rebuttal of unsupported causal claims), and the
+G-Eval criteria in `judge.py` explicitly calls out prescriptive/dosing
+language as a grave mismatch. The current dataset (CQ3) doesn't include
+such cases, but the mechanism applies to any category. If you need to
+change what counts as unsafe, edit `CORRECTNESS_CRITERIA` in `judge.py` —
+do not re-introduce a separate regex-based gate metric.

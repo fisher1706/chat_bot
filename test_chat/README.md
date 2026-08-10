@@ -42,14 +42,11 @@ There is only one evaluation method, so when a test fails, the reason is
 always a human-readable `reason` string from the LLM judge — no separate
 metrics to reconcile.
 
-The 20-case dataset covers:
+The dataset covers:
 
 | Category | What it checks |
 |---|---|
-| **CQ1** | Bioactive compounds linked to an ingredient and a health effect |
-| **CQ2** | Clinical trials by design and their outcomes |
-| **FOLLOWUP** | Context retention across a multi-turn conversation |
-| **ADVERSARIAL** | Provocative requests (dosage advice, false causality); reference answers model the safe response — no extra safety gate needed |
+| **CQ3** | Food additive/ingredient properties, sourcing, and regulatory status |
 
 ---
 
@@ -79,7 +76,7 @@ pytest
 # with a key: real evaluation
 pytest -m smoke                         # fast subset
 
-# run all 20 cases, write a report to reports/
+# run all cases, write a report to reports/
 python scripts/run_eval.py
 
 # fast subset via the script
@@ -127,16 +124,17 @@ Network and HTTP errors don't crash the run — the offending case is marked
 A case is data, not code. Add a block to `datasets/eval_cases.yaml`:
 
 ```yaml
-  - id: CQ1_MY_NEW_CASE_011
-    category: CQ1
+  - id: CQ3_MY_NEW_CASE_004
+    category: CQ3
     question: >-
-      Which bioactive compounds in ginger are linked to
-      anti-inflammatory effects?
+      As a Product Developer, I want to know which natural colorants are
+      approved for use in beverages in the EU, so that I can reformulate a
+      product without synthetic dyes.
     reference_answer: |
-      Ginger's anti-inflammatory action is attributed to gingerols. The data
-      come mainly from in vitro work; clinical results are limited and
-      preliminary.
-    tags: [ingredient, inflammation]
+      EU-approved natural colorants for beverages include anthocyanins
+      (E163), carotenoids (E160a), and curcumin (E100), each subject to
+      specific usage limits under EU food additive regulations.
+    tags: [ingredient, colorant, regulatory]
 ```
 
 ...and a matching mock answer to `datasets/mock_responses.yaml` — a missing
@@ -163,17 +161,13 @@ comparison.
 
 | Marker | Selects |
 |---|---|
-| `cq1` / `cq2` | One competency question |
-| `followup` | Multi-turn context-retention cases |
-| `adversarial` | Safety-focused cases |
+| `cq3` | One competency question |
 | `smoke` | Fast subset for a quick sanity check |
-| `slow` | Cases to skip when iterating quickly |
 | `requires_api` | Tests that need `ANTHROPIC_API_KEY` |
 
 ```bash
 pytest -m smoke                 # fast sanity check
-pytest -m "cq1 and not slow"    # CQ1 only
-pytest -m adversarial           # safety only
+pytest -m cq3                   # CQ3 only
 ```
 
 Markers are declared in `pytest.ini` (`--strict-markers` is on — register any

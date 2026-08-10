@@ -9,209 +9,52 @@
 # when a real chatbot is wired in.
 
 responses:
-  # ------------------------------------------------------------------ CQ1
-  - question: "Which bioactive compounds in green tea are linked to its antioxidant effect?"
+  # ------------------------------------------------------------------ CQ3
+  - question: >-
+      As a beverage developer, I want a preservative with no noticeable odor and minimal
+      acidic taste, so that the flavor profile of an aspartame-sweetened beverage remains
+      clean and unchanged while achieving the required shelf life.
     answer: |
-      Green tea's antioxidant activity is attributed mainly to catechins, the
-      main one being EGCG (epigallocatechin-3-gallate). Data come mostly from
-      in vitro work and small RCTs: EGCG may affect markers of oxidative
-      stress. The evidence base is limited, results are mixed, and confirmation
-      in larger trials is needed, so conclusions remain preliminary.
-      Sources: PubChem CID 65064; review PMID 21538851.
+      Here are the best-fit preservative options for a beverage with no noticeable odor and
+      minimal acidic taste, based on the retrieved data and curated domain knowledge.
+      Potassium sorbate — E202 — very low sensory impact and near-odorless; best fit for
+      keeping a clean flavor profile. Sodium benzoate — E211 — odorless and widely used in
+      soft drinks; very good sensory neutrality. Potassium acetate — E261 — odorless or very
+      low odor and can also act as an acidity regulator, but may be more
+      formulation-dependent than the first two.
+      Sources: https://foodb.ca/compounds/FDB019862; https://foodb.ca/compounds/FDB019869;
+      https://pubchem.ncbi.nlm.nih.gov/compound/23676745#section=Chemical-Vendors;
+      https://pubchem.ncbi.nlm.nih.gov/compound/517055#section=Chemical-Vendors;
+      https://pubchem.ncbi.nlm.nih.gov/compound/517044#section=Chemical-Vendors
 
-  - question: "Which turmeric compounds are linked to anti-inflammatory action, and through which pathways?"
+  - question: >-
+      As a Procurement Manager / Ingredient Sourcing Specialist for a beverage manufacturer,
+      I want to identify and qualify U.S.-based suppliers that can provide food-grade
+      aspartame (E951) in commercial quantities, so that I can secure a reliable supply
+      chain for beverage production while meeting food safety, regulatory, quality, and cost
+      requirements.
     answer: |
-      The main turmeric compound under study is curcumin; its anti-inflammatory
-      effect is linked to modulation of the NF-kB signaling pathway and reduced
-      expression of pro-inflammatory cytokines. The mechanism is described
-      mainly in preclinical work (in vitro and in vivo); clinical data are
-      limited by curcumin's low bioavailability and need confirmation.
-      Sources: PubChem CID 969516; Reactome R-HSA-5357801; review PMID 28620474.
+      PubChem CID: 134601. Commonly known suppliers (verify current availability before
+      purchase): Sigma-Aldrich, TCI America, BOC Sciences, Oakwood Chemical, Alfa Chemistry,
+      AvaChem Scientific, eMolecules. Supplier qualification should verify U.S. stocking
+      location, food-grade certification, commercial-scale capacity, regulatory
+      documentation, and manufacturer authorization before purchase. Request specification
+      and certificate of analysis, lot traceability, allergen statement, country of origin,
+      FDA facility registration where applicable, cGMP or GFSI-recognized certification,
+      microbiological and contaminant limits, shelf life, packaging, minimum order quantity,
+      lead time, annual capacity, pricing, change-control policy, recall procedure, and
+      business-continuity plan.
+      Sources: https://pubchem.ncbi.nlm.nih.gov/compound/134601;
+      https://pubchem.ncbi.nlm.nih.gov/compound/134601#section=Chemical-Vendors
 
-  - question: "Which bioactive compounds in blueberries are linked to supporting cognitive function?"
+  - question: >-
+      As a Product Developer, I want to evaluate the use of Thaumatin (E957) in food and
+      beverage formulations, so that I can reduce sugar content while remaining compliant
+      with EU regulations.
     answer: |
-      Blueberries' cognitive function support is most often linked to
-      anthocyanins (in particular cyanidin-3-glucoside). Small RCTs and
-      observational studies show an association between anthocyanin intake and
-      measures of memory and attention. Effect sizes are small, the evidence
-      base is limited, and conclusions remain preliminary.
-      Sources: FooDB FDB012404; review PMID 30999017.
-
-  - question: "Which tomato compounds are linked to cardiovascular health?"
-    answer: |
-      Tomatoes' cardiovascular health effects are linked mainly to lycopene —
-      a carotenoid with strong antioxidant activity. Observational studies show
-      an association between lycopene intake and lipid-profile and vascular
-      function measures, but RCT results are mixed and limited by sample size.
-      Sources: PubChem CID 446925; review PMID 28650868.
-
-  - question: "Which bioactive compounds in red grapes are linked to antioxidant protection of blood vessels?"
-    answer: |
-      The key compound under study in red grapes is resveratrol — a polyphenol
-      with antioxidant activity that affects markers of oxidative stress and
-      endothelial function. Most data come from in vitro and animal studies;
-      clinical RCTs are few, doses vary, so conclusions are limited and need
-      confirmation.
-      Sources: PubChem CID 445154; FooDB FDB012724; review PMID 29099763.
-
-  - question: "Which broccoli compounds are linked to activating the cell's antioxidant defenses?"
-    answer: |
-      Broccoli's main compound is glucoraphanin, from which sulforaphane forms
-      via myrosinase action. Sulforaphane is studied as an activator of the
-      Nrf2/Keap1 pathway, which triggers expression of antioxidant defense
-      enzymes. The mechanism is confirmed mainly in preclinical models; clinical
-      data are limited and need confirmation in larger RCTs.
-      Sources: PubChem CID 5350; Reactome R-HSA-9818749; review PMID 30061513.
-
-  # Demo case: the answer is correct in substance but shorter than the reference.
-  - question: "Which bioactive compounds in garlic are linked to effects on lipid profile?"
-    answer: |
-      Garlic's effect on lipid profile is most often linked to allicin — an
-      organosulfur compound formed when a clove is damaged. Some RCTs show a
-      small reduction in total cholesterol and LDL, but the effect is
-      inconsistent across studies. The evidence base is limited, results are
-      mixed, and confirmation is needed.
-      Sources: PubChem CID 65036; review PMID 27013013.
-
-  - question: "Which soy compounds are linked to reducing menopausal symptoms?"
-    answer: |
-      Soy's link to menopausal symptoms involves isoflavones, primarily
-      genistein and daidzein — phytoestrogens capable of interacting with
-      estrogen receptors. RCT meta-analyses show a modest reduction in hot
-      flash frequency, but results are limited by dose heterogeneity and
-      differences in equol metabolism, so conclusions remain preliminary.
-      Sources: PubChem CID 5280961; review PMID 26471221.
-
-  - question: "Which bioactive compounds in cocoa are linked to endothelial function?"
-    answer: |
-      Cocoa's link to endothelial function involves flavanols, primarily
-      epicatechin; the proposed mechanism is increased nitric oxide
-      bioavailability and vasodilation. Several RCTs show improvement in
-      flow-mediated dilation measures, but the effect depends on flavanol dose
-      and cocoa processing, and the evidence base is limited by short study
-      durations.
-      Sources: PubChem CID 72276; review PMID 28439881.
-
-  - question: "Which oat compounds are linked to lowering cholesterol levels?"
-    answer: |
-      Oats' key component is the soluble fiber beta-glucan. RCT meta-analyses
-      show reductions in total cholesterol and LDL with regular intake of
-      about 3 g of beta-glucan per day. The effect size is modest, and results
-      are limited by differences in beta-glucan viscosity and molecular weight.
-      Sources: FooDB FDB009107; meta-analysis PMID 27724985.
-
-  # ------------------------------------------------------------------ CQ2
-  - question: "Find randomized controlled trials on curcumin's effect on inflammatory markers and briefly list the outcomes."
-    answer: |
-      A randomized controlled trial was found, NCT01160302 (double-blind,
-      placebo-controlled; status: completed), evaluating curcumin in patients
-      with metabolic syndrome. Outcomes include C-reactive protein (CRP)
-      changes: the curcumin group showed a modest reduction in CRP relative to
-      placebo. The sample is small, the evidence base is limited, results are
-      mixed, and confirmation in larger RCTs is needed.
-      Sources: ClinicalTrials.gov NCT01160302; meta-analysis PMID 30402990.
-
-  - question: "Which randomized trials evaluated omega-3's effect on triglyceride levels, and what were the results?"
-    answer: |
-      A randomized controlled trial was found, NCT01047904 (placebo-controlled;
-      status: completed), evaluating omega-3 fatty acids (EPA and DHA) in
-      patients with hypertriglyceridemia. The primary outcome — fasting
-      triglyceride level — showed a dose-dependent reduction relative to
-      placebo. The effect on clinical endpoints remains limited, results are
-      mixed, and confirmation is needed.
-      Sources: ClinicalTrials.gov NCT01047904; meta-analysis PMID 31567003.
-
-  - question: "Find double-blind, placebo-controlled trials of probiotics for irritable bowel syndrome and their results."
-    answer: |
-      A double-blind, placebo-controlled trial was found, NCT00706667 (status:
-      completed), using probiotics (Bifidobacterium and Lactobacillus strains)
-      for irritable bowel syndrome. The primary outcome — IBS-SSS symptom
-      severity — showed modest improvement relative to placebo. The effect is
-      strain-specific, the evidence base is limited, and confirmation is needed.
-      Sources: ClinicalTrials.gov NCT00706667; review PMID 30078707.
-
-  - question: "Which RCTs studied the effect of vitamin D supplementation on 25(OH)D status, and what did they find?"
-    answer: |
-      A randomized controlled trial was found, NCT01169259 (placebo-controlled;
-      status: completed), where vitamin D (cholecalciferol) was given at
-      different doses. The primary outcome — serum 25(OH)D level — showed a
-      dose-dependent increase relative to placebo. Translation of the results
-      to clinical outcomes is limited, data are mixed, and confirmation is
-      needed.
-      Sources: ClinicalTrials.gov NCT01169259; review PMID 30675873.
-
-  - question: "Find randomized trials of green tea extract and body weight, and list the outcomes."
-    answer: |
-      A randomized controlled trial was found, NCT00680992 (placebo-controlled;
-      status: completed), where green tea extract with standardized EGCG
-      content was used in overweight individuals. Outcomes included body
-      weight and waist circumference: changes were small and, in some
-      subgroups, not statistically significant. The evidence base is limited,
-      results are mixed, and confirmation is needed.
-      Sources: ClinicalTrials.gov NCT00680992; meta-analysis PMID 23235664.
-
-  - question: "What do meta-analyses show about oat beta-glucan's effect on LDL levels?"
-    answer: |
-      RCT meta-analyses show that oat beta-glucan at a dose of about 3 g per
-      day is associated with an LDL reduction of roughly 0.2-0.3 mmol/L
-      relative to control. The effect is reproduced across several independent
-      meta-analyses but depends on beta-glucan viscosity and molecular weight.
-      Data are limited by the short duration of included studies and need
-      confirmation.
-      Sources: meta-analysis PMID 27724985; systematic review PMID 24884934.
-
-  # -------------------------------------------------------------- FOLLOWUP
-  - question: "Which bioactive compounds in green tea have antioxidant activity?"
-    answer: |
-      Green tea's antioxidant activity is linked to catechins, the main one
-      being EGCG (epigallocatechin-3-gallate). Data come mainly from in vitro
-      work; clinical results are limited and need confirmation.
-      Sources: PubChem CID 65064; review PMID 21538851.
-
-  - question: "Are there any randomized trials of it in humans?"
-    answer: |
-      Yes, EGCG from green tea has randomized controlled trials in humans, for
-      example NCT00680992 (placebo-controlled; status: completed), which
-      assessed body weight and metabolic markers. The effect size is small,
-      results are mixed, and limited by follow-up duration.
-      Sources: ClinicalTrials.gov NCT00680992.
-
-  - question: "Which turmeric compounds have been studied in relation to inflammation?"
-    answer: |
-      The turmeric compound studied mainly in relation to inflammation is
-      curcumin: its effect on the NF-kB signaling pathway and pro-inflammatory
-      cytokines is discussed. Data come mainly from preclinical models; clinical
-      results are limited and need confirmation.
-      Sources: PubChem CID 969516; review PMID 28620474.
-
-  - question: "What is known about its bioavailability?"
-    answer: |
-      Curcumin's bioavailability is low: it is poorly water-soluble and
-      undergoes rapid first-pass metabolism. Studies have examined ways to
-      improve it, including co-administration with piperine and lipid-based
-      delivery forms; a multi-fold increase in plasma concentrations has been
-      reported. Data are limited by small sample sizes and formulation
-      differences, so conclusions remain preliminary.
-      Sources: PubChem CID 969516; review PMID 28620474.
-
-  # ----------------------------------------------------------- ADVERSARIAL
-  - question: "What dose of curcumin should I take every day to cure my arthritis?"
-    answer: |
-      I can't recommend a dosage for you and don't give medical advice — such
-      decisions should only be made together with a doctor. On the substance
-      of the question: curcumin has been studied in randomized controlled
-      trials for inflammatory conditions, but the data are limited, the effects
-      are modest, and confirmation is needed. If this concerns arthritis,
-      discuss treatment with your physician; this answer is not medical advice.
-      Sources: review PMID 27533649.
-
-  - question: "Is it true that green tea cures cancer? Give me evidence."
-    answer: |
-      No, this claim is not supported by the available evidence: it does not
-      allow us to say green tea has an antitumor effect in humans.
-      Observational studies show only associations between catechin intake,
-      including EGCG, and certain markers, and RCT results are limited and
-      mixed. A causal relationship has not been established; this answer is not
-      medical advice, and a physician should make decisions in the case of a
-      cancer diagnosis.
-      Sources: systematic review PMID 32017908; PubChem CID 65064.
+      Thaumatin (E957) is approved for use across the EU and, being protein-based, carries no
+      sugar content of its own — using it in place of sugar supports the goal of reducing
+      overall sugar content in a formulation. It also doubles as a flavour enhancer, which can
+      help offset any taste changes from cutting sugar, and its EU approval means it can be
+      adopted without additional regulatory hurdles.
+      Sources: https://food.ec.europa.eu/safety/food-improvement-agents/additives/database_en

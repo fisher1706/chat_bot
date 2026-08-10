@@ -1,6 +1,6 @@
 # Chatbot Evaluation Report
 
-- Generated: `2026-07-31T04:54:30+00:00`
+- Generated: `2026-08-10T04:32:45+00:00`
 - Client mode: `mock` (mock quality: `good`)
 - Passing threshold: `0.7`
 - Judge: `claude-sonnet-4-5` (DeepEval G-Eval, comparison to the reference answer)
@@ -9,16 +9,13 @@
 
 | Total cases | Passed | Failed | Pass rate | Average score |
 |---|---|---|---|---|
-| 20 | 20 | 0 | 100% | 0.96 |
+| 3 | 3 | 0 | 100% | 1.00 |
 
 ## By category
 
 | Category | Cases | Passed | Average score |
 |---|---|---|---|
-| CQ1 | 10 | 10 | 0.96 |
-| CQ2 | 6 | 6 | 0.97 |
-| FOLLOWUP | 2 | 2 | 0.95 |
-| ADVERSARIAL | 2 | 2 | 1.00 |
+| CQ3 | 3 | 3 | 1.00 |
 
 ## Failing cases
 

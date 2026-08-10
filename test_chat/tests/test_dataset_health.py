@@ -14,7 +14,7 @@ from chatbot_eval import load_cases
 pytestmark = pytest.mark.smoke
 
 #: Minimum case set per the evaluation plan.
-EXPECTED_CASE_COUNTS = {"CQ1": 10, "CQ2": 6, "FOLLOWUP": 2, "ADVERSARIAL": 2}
+EXPECTED_CASE_COUNTS = {"CQ3": 3}
 
 
 def test_dataset_has_expected_case_counts() -> None:
