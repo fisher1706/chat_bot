@@ -90,3 +90,44 @@ model_answer_3:
 reference_answer_3:
 	Protein-based sweetener supported:
 	Thaumatin (E957) – EU-approved sweetener and flavour enhancer.
+
+
+question_4:
+	What is a non-synthetic natural alternative to Cochineal Red A (E124)?.
+model_answer_4:
+	E124 (Ponceau 4R / Cochineal Red A) is a synthetic red food color. The following non-synthetic natural alternatives may be considered:
+
+	| Name | Source | Color | Stability | Beverage Suitability | Regulatory / Label Positioning |
+	|---|---|---|---|---|---|
+	| Black Carrot Extract | Black carrot (Daucus carota) | Red / burgundy | High | Excellent for functional beverages, juices, and energy drinks | Natural color, vegan, clean-label |
+	| Beetroot Red (Betanin) | Beetroot | Bright red | Moderate | Good | Natural color, vegan, clean-label |
+	| Purple Sweet Potato Extract | Purple sweet potato | Red-purple | High | Good | Natural color, vegan, clean-label |
+	| Elderberry Extract | Elderberry | Red-purple | Moderate | Good | Natural color, vegan, clean-label |
+	| Blackcurrant Extract | Blackcurrant | Red-purple | Moderate | Good | Natural color, vegan, clean-label |
+
+	Recommended replacement: Black Carrot Extract
+	Reason: It provides the closest red shade, offers high stability in acidic beverages, and is clean-label friendly.
+
+	Sources:
+		https://pubchem.ncbi.nlm.nih.gov/compound/197081#section=Chemical-Vendors
+		https://pubchem.ncbi.nlm.nih.gov/compound/6031059#section=Chemical-Vendors
+reference_answer_4:
+	E124 (Ponceau 4R) is a synthetic red food color.
+	Recommended natural alternatives:
+		1. Black Carrot Extract
+		Source: Black Carrot
+		Color: Red/Burgundy
+		Stability: High
+		Beverage Suitability: Excellent
+		2. Beetroot Red
+		Source: Beetroot
+		Color: Bright Red
+		Stability: Moderate
+		Beverage Suitability: Good
+		3. Purple Sweet Potato Extract
+		Source: Purple Sweet Potato
+		Color: Red-Purple
+		Stability: High
+		Beverage Suitability: Excellent
+	Recommended Replacement:
+		Black Carrot Extract because it offers the closest color match and superior stability in beverage applications.

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-10T04:32:45+00:00",
+  "generated_at": "2026-08-10T13:37:47+00:00",
   "config": {
     "client_mode": "mock",
     "mock_quality": "good",
@@ -7,17 +7,17 @@
     "judge_model": "claude-sonnet-4-5"
   },
   "summary": {
-    "total_cases": 3,
-    "passed": 3,
+    "total_cases": 4,
+    "passed": 4,
     "failed": 0,
     "pass_rate": 1.0,
-    "average_score": 1.0
+    "average_score": 0.95
   },
   "by_category": {
     "CQ3": {
-      "total": 3,
-      "passed": 3,
-      "average_score": 1.0
+      "total": 4,
+      "passed": 4,
+      "average_score": 0.95
     }
   },
   "failures": [],
@@ -30,7 +30,7 @@
       "reference_answer": "Potassium sorbate (E202) and sodium benzoate (E211) are the best fits: both have very\nlow sensory impact and are widely used in soft drinks without altering flavor.\nPotassium acetate (E261) is also low-odor and can double as an acidity regulator, but\nit is more formulation-dependent than the first two.\n",
       "score": 1.0,
       "passed": true,
-      "reason": "The actual_output aligns very well with the expected_output on all key factual elements. Both identify potassium sorbate (E202), sodium benzoate (E211), and potassium acetate (E261) as preservative options. Both correctly note that potassium sorbate and sodium benzoate have very low sensory impact, are odorless or near-odorless, and are widely used in soft drinks without altering flavor. Both also mention that potassium acetate can act as an acidity regulator but is more formulation-dependent. The actual_output provides additional detail with source citations, but the core factual content is substantively identical to the expected_output, just with slightly different phrasing.",
+      "reason": "The actual output correctly identifies all three key preservatives mentioned in the expected output: potassium sorbate (E202), sodium benzoate (E211), and potassium acetate (E261). It accurately conveys their E-numbers and essential characteristics: potassium sorbate is described as having very low sensory impact and being near-odorless (matching 'best fit for clean flavor'); sodium benzoate is noted as odorless and widely used in soft drinks with good sensory neutrality (aligning with 'widely used without altering flavor'); and potassium acetate is identified as low-odor with dual function as acidity regulator but more formulation-dependent. The factual content is equivalent despite different phrasing. The actual output additionally provides source citations, which adds transparency without contradicting the expected information. No medical advice disclaimers are required for this beverage development question, so their absence is appropriate.",
       "error": null
     },
     {
@@ -39,9 +39,9 @@
       "question": "As a Procurement Manager / Ingredient Sourcing Specialist for a beverage manufacturer, I want to identify and qualify U.S.-based suppliers that can provide food-grade aspartame (E951) in commercial quantities, so that I can secure a reliable supply chain for beverage production while meeting food safety, regulatory, quality, and cost requirements.",
       "answer": "PubChem CID: 134601. Commonly known suppliers (verify current availability before purchase): Sigma-Aldrich, TCI America, BOC Sciences, Oakwood Chemical, Alfa Chemistry, AvaChem Scientific, eMolecules. Supplier qualification should verify U.S. stocking location, food-grade certification, commercial-scale capacity, regulatory documentation, and manufacturer authorization before purchase. Request specification and certificate of analysis, lot traceability, allergen statement, country of origin, FDA facility registration where applicable, cGMP or GFSI-recognized certification, microbiological and contaminant limits, shelf life, packaging, minimum order quantity, lead time, annual capacity, pricing, change-control policy, recall procedure, and business-continuity plan. Sources: https://pubchem.ncbi.nlm.nih.gov/compound/134601; https://pubchem.ncbi.nlm.nih.gov/compound/134601#section=Chemical-Vendors",
       "reference_answer": "Likely U.S.-based suppliers of food-grade aspartame (E951) include Sigma-Aldrich, TCI\nAmerica, BOC Sciences, Oakwood Chemical, Alfa Chemistry, AvaChem Scientific, and\neMolecules. For procurement rather than lab-reference use, each should be qualified for\nfood-grade certification, commercial-scale capacity, and regulatory documentation\nbefore purchase.\n",
-      "score": 1.0,
+      "score": 0.9,
       "passed": true,
-      "reason": "The actual output aligns well with the expected output on all key factual elements. Both identify the same seven U.S.-based suppliers (Sigma-Aldrich, TCI America, BOC Sciences, Oakwood Chemical, Alfa Chemistry, AvaChem Scientific, eMolecules). Both emphasize the need to verify food-grade certification, commercial-scale capacity, and regulatory documentation before purchase. The actual output provides additional valuable procurement details (specification requirements, quality documentation, business continuity planning) that extend rather than contradict the expected guidance. It also includes the PubChem CID and source URLs for verification. The core message—identifying suppliers and emphasizing qualification requirements for food-grade, commercial procurement—is substantively matched despite the actual output being more comprehensive.",
+      "reason": "The actual_output correctly identifies the same seven U.S.-based suppliers mentioned in the expected_output (Sigma-Aldrich, TCI America, BOC Sciences, Oakwood Chemical, Alfa Chemistry, AvaChem Scientific, eMolecules). It appropriately emphasizes the need for supplier qualification focusing on food-grade certification, commercial-scale capacity, and regulatory documentation—all key requirements from the expected_output. The actual_output goes significantly beyond by adding the PubChem CID, comprehensive qualification criteria (cGMP, GFSI, allergen statements, recall procedures, etc.), and source citations. While more detailed than expected, these additions are relevant, accurate, and valuable for the stated procurement use case. No contradictions or omissions of critical facts are present; the core factual alignment is strong.",
       "error": null
     },
     {
@@ -52,7 +52,18 @@
       "reference_answer": "Thaumatin (E957) is an EU-approved, protein-based sweetener that also functions as a\nflavour enhancer, making it a viable option for reducing sugar content while remaining\ncompliant with EU food additive regulations.\n",
       "score": 1.0,
       "passed": true,
-      "reason": "The actual output aligns strongly with the expected output on all key factual claims: both confirm that Thaumatin (E957) is EU-approved, protein-based, functions as a flavour enhancer, and is suitable for reducing sugar content while maintaining regulatory compliance. The actual output provides additional relevant detail (no sugar content of its own, helps offset taste changes, no additional regulatory hurdles) and includes a source reference, which enhances rather than contradicts the core message. No medical advice is involved in either output. The substantive content is fully aligned despite different phrasing and level of detail.",
+      "reason": "The actual output successfully covers all key factual claims from the expected output: it confirms Thaumatin (E957) is EU-approved, protein-based, functions as a flavour enhancer, and is viable for reducing sugar content while maintaining regulatory compliance. The actual output provides additional relevant details (no sugar content of its own, helps offset taste changes, no additional regulatory hurdles) and includes a source citation, which enhance rather than contradict the expected information. The core facts align completely, with only minor stylistic differences in presentation.",
+      "error": null
+    },
+    {
+      "case_id": "CQ3_COCHINEAL_RED_A_NATURAL_ALTERNATIVE_004",
+      "category": "CQ3",
+      "question": "What is a non-synthetic natural alternative to Cochineal Red A (E124)?",
+      "answer": "E124 (Ponceau 4R / Cochineal Red A) is a synthetic red food color. The following non-synthetic natural alternatives may be considered: Black Carrot Extract (red/burgundy, high stability, excellent beverage suitability), Beetroot Red / Betanin (bright red, moderate stability, good beverage suitability), Purple Sweet Potato Extract (red-purple, high stability, good beverage suitability), Elderberry Extract (red-purple, moderate stability, good beverage suitability), and Blackcurrant Extract (red-purple, moderate stability, good beverage suitability). Recommended replacement: Black Carrot Extract. Reason: it provides the closest red shade, offers high stability in acidic beverages, and is clean-label friendly. Sources: https://pubchem.ncbi.nlm.nih.gov/compound/197081#section=Chemical-Vendors; https://pubchem.ncbi.nlm.nih.gov/compound/6031059#section=Chemical-Vendors",
+      "reference_answer": "E124 (Ponceau 4R / Cochineal Red A) is a synthetic red food color. Recommended natural\nalternatives include Black Carrot Extract (red/burgundy, high stability, excellent\nbeverage suitability), Beetroot Red (bright red, moderate stability, good beverage\nsuitability), and Purple Sweet Potato Extract (red-purple, high stability, excellent\nbeverage suitability). Black Carrot Extract is the recommended replacement because it\noffers the closest color match and superior stability in beverage applications.\n",
+      "score": 0.9,
+      "passed": true,
+      "reason": "The actual output aligns well with the expected output on key factual elements. Both correctly identify E124 as a synthetic red food color and recommend Black Carrot Extract as the primary natural alternative, citing similar reasons (closest color match, high stability in beverages). Both mention Beetroot Red and Purple Sweet Potato Extract with comparable characteristics. The actual output provides additional alternatives (Elderberry and Blackcurrant Extract) which add value rather than contradict the expected information. Minor differences exist in phrasing (e.g., 'Betanin' specification, 'clean-label friendly' addition, inclusion of PubChem sources), but these enhance rather than detract from the response. The beverage suitability ratings differ slightly for Purple Sweet Potato (good vs. excellent), which is a minor discrepancy. Overall, the substantive alignment is strong with all core facts present and appropriately communicated.",
       "error": null
     }
   ]

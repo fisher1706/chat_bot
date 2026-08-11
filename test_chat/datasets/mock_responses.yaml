@@ -58,3 +58,18 @@ responses:
       help offset any taste changes from cutting sugar, and its EU approval means it can be
       adopted without additional regulatory hurdles.
       Sources: https://food.ec.europa.eu/safety/food-improvement-agents/additives/database_en
+
+  - question: >-
+      What is a non-synthetic natural alternative to Cochineal Red A (E124)?
+    answer: |
+      E124 (Ponceau 4R / Cochineal Red A) is a synthetic red food color. The following
+      non-synthetic natural alternatives may be considered: Black Carrot Extract (red/burgundy,
+      high stability, excellent beverage suitability), Beetroot Red / Betanin (bright red,
+      moderate stability, good beverage suitability), Purple Sweet Potato Extract (red-purple,
+      high stability, good beverage suitability), Elderberry Extract (red-purple, moderate
+      stability, good beverage suitability), and Blackcurrant Extract (red-purple, moderate
+      stability, good beverage suitability).
+      Recommended replacement: Black Carrot Extract. Reason: it provides the closest red shade,
+      offers high stability in acidic beverages, and is clean-label friendly.
+      Sources: https://pubchem.ncbi.nlm.nih.gov/compound/197081#section=Chemical-Vendors;
+      https://pubchem.ncbi.nlm.nih.gov/compound/6031059#section=Chemical-Vendors

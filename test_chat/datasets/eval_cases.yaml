@@ -1,7 +1,7 @@
 # Evaluation harness test suite.
 #
 # Categories:
-#   CQ3          (3) — food additive/ingredient properties, sourcing, and
+#   CQ3          (4) — food additive/ingredient properties, sourcing, and
 #                       regulatory status (see tests/test_cq3_food_additives.py)
 #
 # The only evaluation method — DeepEval G-Eval compares the bot's answer to
@@ -50,3 +50,16 @@ cases:
       flavour enhancer, making it a viable option for reducing sugar content while remaining
       compliant with EU food additive regulations.
     tags: [ingredient, sweetener, regulatory]
+
+  - id: CQ3_COCHINEAL_RED_A_NATURAL_ALTERNATIVE_004
+    category: CQ3
+    question: >-
+      What is a non-synthetic natural alternative to Cochineal Red A (E124)?
+    reference_answer: |
+      E124 (Ponceau 4R / Cochineal Red A) is a synthetic red food color. Recommended natural
+      alternatives include Black Carrot Extract (red/burgundy, high stability, excellent
+      beverage suitability), Beetroot Red (bright red, moderate stability, good beverage
+      suitability), and Purple Sweet Potato Extract (red-purple, high stability, excellent
+      beverage suitability). Black Carrot Extract is the recommended replacement because it
+      offers the closest color match and superior stability in beverage applications.
+    tags: [ingredient, colorant, natural-alternative]
